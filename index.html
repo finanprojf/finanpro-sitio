@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinanPro Solutions | Software para prestamistas y negocios que cobran</title>
+<meta name="description" content="FinanPro Solutions crea apps para administrar préstamos, cobros y ventas desde el celular, con o sin internet. FinanPro, Negocio Pro y Cobry.">
+<meta name="theme-color" content="#0D1B3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0D1B3E; --navy2:#132A5E; --azul:#1B4FFF; --azul2:#4C7BFF; --verde:#10B981;
+    --ambar:#F59E0B; --rosa:#F43F5E; --fondo:#F6F8FC; --tarjeta:#FFFFFF; --texto:#0D1B3E;
+    --gris:#5B6478; --linea:#E6EAF2; --radio:20px;
+    --sombra:0 10px 30px rgba(13,27,62,.08), 0 2px 6px rgba(13,27,62,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+  /* ── Barra de arriba ── */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,248,252,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(13,27,62,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+  .logo-icono{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--azul),var(--navy));display:grid;place-items:center;box-shadow:0 6px 16px rgba(27,79,255,.35)}
+  .logo b{color:var(--azul)}
+  .logo small{display:block;font-size:10.5px;font-weight:600;color:var(--gris);letter-spacing:.4px;margin-top:-4px}
+  .menu{display:flex;gap:28px;font-weight:600;font-size:14.5px;color:var(--gris)}
+  .menu a:hover{color:var(--azul)}
+  .acciones{display:flex;align-items:center;gap:10px}
+  .idioma{border:1px solid var(--linea);background:#fff;border-radius:12px;padding:8px 10px;font:600 13px inherit;color:var(--texto);cursor:pointer}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:12px 20px;font-weight:700;font-size:14.5px;transition:transform .15s, box-shadow .2s;cursor:pointer;border:0}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-azul{background:linear-gradient(135deg,var(--azul),#2E5BFF);color:#fff;box-shadow:0 10px 24px rgba(27,79,255,.32)}
+  .btn-verde{background:#16A34A;color:#fff;box-shadow:0 10px 24px rgba(22,163,74,.28)}
+  .btn-claro{background:#fff;color:var(--texto);box-shadow:var(--sombra)}
+  .btn-borde{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+  .burger{display:none;background:none;border:0;cursor:pointer}
+
+  /* ── Portada ── */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%, rgba(27,79,255,.35), transparent 60%),radial-gradient(800px 400px at -10% 110%, rgba(16,185,129,.18), transparent 60%),linear-gradient(160deg,var(--navy) 0%, #0A1530 100%);color:#fff;padding:80px 0 110px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .pastilla{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:#C9D6FF}
+  .punto{width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(16,185,129,.25)}
+  .hero h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-1.5px;margin:22px 0 18px;font-weight:800}
+  .hero h1 span.g{background:linear-gradient(90deg,#7EA2FF,#5EEAD4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{font-size:18px;color:#C3CDE6;max-width:560px}
+  .hero-botones{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .hero-datos{display:flex;gap:30px;margin-top:38px;flex-wrap:wrap}
+  .hero-datos div b{display:block;font-size:22px}
+  .hero-datos div span{font-size:13px;color:#9FB0D6}
+
+  /* Teléfono dibujado */
+  .telefono{width:300px;height:610px;margin:0 auto;border-radius:44px;background:#0B0F1C;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.08) inset;position:relative;transform:rotate(-2deg)}
+  .pantalla{width:100%;height:100%;border-radius:34px;background:var(--fondo);overflow:hidden;color:var(--texto);position:relative}
+  .muesca{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#0B0F1C;border-radius:12px;z-index:2}
+  .app-top{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+  .app-top b{font-size:15px;font-weight:800}.app-top b i{font-style:normal;color:var(--azul)}
+  .app-top small{display:block;font-size:10px;color:var(--gris)}
+  .avatar{width:30px;height:30px;border-radius:50%;background:var(--azul)}
+  .resumen{margin-top:14px;border-radius:18px;padding:14px;background:linear-gradient(135deg,#ECFDF5,#fff 55%,#EEF2FF);border:1px solid rgba(27,79,255,.18);box-shadow:0 10px 24px rgba(27,79,255,.12)}
+  .resumen .et{font-size:10.5px;font-weight:700;color:var(--verde)}
+  .resumen .monto{font-size:24px;font-weight:800;letter-spacing:-.5px}
+  .resumen .fila{display:flex;gap:8px;margin-top:10px;border-top:1px solid var(--linea);padding-top:10px}
+  .resumen .fila div{flex:1}.resumen .fila b{font-size:12.5px;display:block}
+  .resumen .fila span{font-size:9.5px;font-weight:700}
+  .mini{margin-top:12px;border-radius:14px;padding:12px;background:#FFF7E8;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 16px rgba(13,27,62,.06)}
+  .mini small{font-size:10px;color:var(--gris)}.mini b{display:block;color:var(--ambar);font-size:17px}
+  .accs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .acc{border-radius:12px;padding:10px 4px;text-align:center;font-size:9.5px;font-weight:700}
+  .cliente{display:flex;align-items:center;gap:8px;margin-top:9px;background:#fff;border-radius:12px;padding:9px;box-shadow:0 4px 12px rgba(13,27,62,.05)}
+  .cliente .ini{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800}
+  .cliente div{flex:1;font-size:10.5px;font-weight:700}.cliente div small{display:block;font-weight:500;color:var(--gris);font-size:9px}
+  .chip{font-size:8.5px;font-weight:800;border-radius:999px;padding:3px 7px}
+  /* Avisos flotantes: pequeños, de vidrio, al costado del teléfono (sin tapar la pantalla) */
+  .flotante{position:absolute;z-index:4;background:rgba(255,255,255,.10);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:8px 12px 8px 8px;box-shadow:0 14px 30px rgba(0,0,0,.30);
+    font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center;white-space:nowrap;animation:flota 5s ease-in-out infinite}
+  .flotante i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal}
+  .flotante i svg{width:14px;height:14px}
+  .f1{top:44%;left:calc(50% - 150px - 150px)}
+  .f2{bottom:16%;right:calc(50% - 150px - 140px);animation-delay:-2.5s}
+  @keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+
+  /* ── Pantallas de FinanPro (copias fieles, datos ficticios) ── */
+  .fp{font-family:Roboto,'Plus Jakarta Sans',system-ui,sans-serif;font-size:10px;color:#0D1B3E;height:100%;display:flex;flex-direction:column;background:#F6F8FC;position:relative}
+  .fp-cuerpo{flex:1;overflow:hidden;padding:0 12px}
+  .fp-barra{display:flex;justify-content:space-between;align-items:center;padding:30px 12px 8px}
+  .fp-logo{font-weight:900;font-size:15px;letter-spacing:.3px}.fp-logo i{font-style:normal;color:#1B4FFF}
+  .fp-saludo{font-size:9px;color:#5B6478}.fp-saludo b{color:#1B4FFF;font-style:italic;font-weight:800;margin-left:3px}
+  .fp-iconos{display:flex;gap:9px;align-items:center}
+  .fp-av{width:28px;height:28px;border-radius:50%;background:#1B4FFF;display:grid;place-items:center}
+  .fp-h{font-size:12.5px;font-weight:800;margin:10px 0 7px}
+  .fp-grande{border-radius:16px;background:linear-gradient(135deg,#EAFBF3 0%,#fff 55%,#EEF2FF 100%);border:1.2px solid rgba(27,79,255,.22);box-shadow:0 10px 22px rgba(27,79,255,.10),0 2px 6px rgba(13,27,62,.08)}
+  .fp-grande .a{display:flex;align-items:center;padding:11px 11px 9px}
+  .fp-grande .a .t{flex:1}
+  .fp-grande .verde{color:#10B981;font-weight:800;font-size:9.5px}
+  .fp-grande .monto{font-size:19px;font-weight:900;letter-spacing:-.4px}
+  .fp-pill{width:30px;height:30px;border-radius:10px;display:grid;place-items:center}
+  .fp-grande .l{height:1px;background:rgba(91,100,120,.12);margin:0 11px}
+  .fp-grande .b{display:flex}
+  .fp-grande .b>div{flex:1;display:flex;gap:6px;align-items:center;padding:8px 11px}
+  .fp-grande .b>div+div{border-left:1px solid rgba(91,100,120,.12)}
+  .fp-grande .b b{display:block;font-size:10.5px;font-weight:800}.fp-grande .b small{font-size:7.5px;font-weight:700}
+  .fp-mini-ic{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;flex-shrink:0}
+  .fp-grande .c{display:flex;align-items:center;gap:6px;padding:7px 11px 9px;font-size:8.5px}
+  .fp-grande .c b{font-weight:800}.fp-grande .c span{color:#5B6478}
+  .fp-ambar{border-radius:12px;background:#FFF6E9;border:1.2px solid rgba(245,158,11,.3);padding:10px;display:flex;align-items:center;gap:9px;box-shadow:0 5px 14px rgba(13,27,62,.07)}
+  .fp-ambar .ci{width:30px;height:30px;border-radius:50%;background:rgba(245,158,11,.12);display:grid;place-items:center}
+  .fp-ambar small{display:block;color:#5B6478;font-size:8.5px}.fp-ambar b{color:#F59E0B;font-size:15px;font-weight:900}
+  .fp-fila-h{display:flex;justify-content:space-between;align-items:center}
+  .fp-dpill{font-size:7.5px;font-weight:700;color:#6C63FF;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.3);border-radius:20px;padding:3px 7px}
+  .fp-accs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .fp-acc{height:60px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:7.8px;font-weight:700;text-align:center;line-height:1.15;box-shadow:0 5px 12px rgba(13,27,62,.08)}
+  .fp-rec{text-align:center;color:#5B6478;font-size:8.5px;padding:8px 0}
+  .fp-nav{position:absolute;left:8px;right:8px;bottom:8px;height:46px;border-radius:23px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.18),0 -4px 14px rgba(0,0,0,.08);display:flex;align-items:flex-end;justify-content:space-around;padding-bottom:5px;font-size:7px;color:#5B6478}
+  .fp-nav div{display:flex;flex-direction:column;align-items:center;gap:2px;width:44px}
+  .fp-nav .sel{color:#1B4FFF;font-weight:700}
+  .fp-nav .sel .burbuja{width:36px;height:36px;border-radius:50%;background:#1239B0;display:grid;place-items:center;margin-top:-22px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+  /* Cobros de hoy */
+  .fp-titulo{display:flex;align-items:center;gap:10px;padding:30px 12px 8px;font-weight:800;font-size:13px}
+  .fp-busca{background:#EEF2FA;border-radius:10px;padding:8px 10px;color:#8A93A6;font-size:8.5px;margin:0 12px}
+  .fp-prog{padding:8px 12px 4px;font-size:8px;color:#5B6478}
+  .fp-prog .r{display:flex;justify-content:space-between}.fp-prog .r b{color:#10B981}
+  .fp-prog .bar{height:4px;border-radius:3px;background:#E6EAF2;margin-top:4px}.fp-prog .bar i{display:block;height:100%;width:30%;border-radius:3px;background:#1B4FFF}
+  .fp-cc{border-radius:12px;margin:7px 12px 0;padding:9px;box-shadow:0 6px 14px rgba(13,27,62,.07)}
+  .fp-cc .t{display:flex;gap:7px;align-items:center}
+  .fp-cc .ini{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:10px}
+  .fp-cc .n{flex:1;font-weight:800;font-size:9px}.fp-cc .n small{display:block;font-weight:500;color:#5B6478;font-size:7.8px}
+  .fp-chip{font-size:7px;font-weight:800;border-radius:20px;padding:2px 6px}
+  .fp-cc .acc{display:flex;justify-content:space-between;align-items:center;margin-top:7px;border-top:1px solid rgba(13,27,62,.06);padding-top:6px}
+  .fp-cc .bt{color:#fff;font-weight:800;font-size:8.5px;border-radius:8px;padding:5px 12px}
+  .fp-redondos{display:flex;gap:4px}.fp-redondos i{width:16px;height:16px;border-radius:50%;display:block}
+  /* Recibo */
+  .fp-recibo{background:#0D1B3E;height:100%;padding:30px 10px 10px;color:#fff}
+  .fp-recibo .tt{text-align:center;font-weight:800;letter-spacing:1px;font-size:10.5px;margin-bottom:9px}
+  .fp-papel{background:#fff;color:#0D1B3E;border-radius:4px;overflow:hidden;position:relative}
+  .fp-papel .marca{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-34deg);font-size:24px;font-weight:900;color:rgba(13,27,62,.05)}
+  .fp-papel .emp{text-align:center;font-weight:900;font-size:13px;padding:10px 0 2px}
+  .fp-papel .tel{text-align:center;font-size:7.5px;color:#6B7280;padding-bottom:6px}
+  .fp-papel .cli{background:#F4F5F9;padding:6px 10px;font-size:7.5px;color:#6B7280}.fp-papel .cli b{color:#0D1B3E}
+  .fp-papel .m{text-align:center;color:#1A3FA8;font-weight:900;font-size:21px;padding:8px 0 0}
+  .fp-papel .tp{text-align:center;color:#1A3FA8;font-weight:800;font-size:8px;padding-bottom:7px;border-bottom:1px solid #E5E7EB}
+  .fp-papel .fl{display:flex;justify-content:space-between;padding:4px 10px;font-size:8px;color:#6B7280}.fp-papel .fl b{color:#0D1B3E}
+  .fp-papel .num{text-align:center;font-size:7px;color:#6B7280;padding:6px 0}
+  .fp-papel .gr{background:#F4F5F9;text-align:center;font-style:italic;font-size:7.5px;color:#6B7280;padding:7px}
+  .fp-bt-recibo{margin-top:9px;background:#9C27B0;border-radius:20px;text-align:center;font-weight:800;font-size:8.5px;padding:8px;letter-spacing:.6px}
+  /* Detalle del préstamo */
+  .fp-prog-card{background:#fff;border-radius:14px;padding:10px;box-shadow:0 6px 14px rgba(13,27,62,.07)}
+  .fp-prog-card .h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:10px}
+  .fp-prog-card .cobrar{background:#10B981;color:#fff;border-radius:8px;padding:4px 8px;font-size:8px}
+  .fp-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .fp-kpis div{border-radius:11px;padding:8px 4px;text-align:center;font-size:7px;color:#5B6478}
+  .fp-kpis b{display:block;font-size:10.5px;font-weight:900}
+  .fp-det{background:#fff;border-radius:14px;padding:6px 10px;margin-top:8px;box-shadow:0 6px 14px rgba(13,27,62,.07)}
+  .fp-det .fl{display:flex;justify-content:space-between;padding:4px 0;font-size:8.3px;color:#5B6478}.fp-det .fl b{color:#0D1B3E}
+
+  /* Franja azul de las capturas: el desvanecido de los teléfonos se funde en azul */
+  .banda-azul{margin:60px 0 30px;padding:80px 0 70px;color:#fff;
+    background:radial-gradient(900px 420px at 50% 115%, rgba(27,79,255,.55), transparent 70%),
+               radial-gradient(700px 300px at 10% -10%, rgba(94,234,212,.12), transparent 60%),
+               linear-gradient(170deg,#0D1B3E 0%,#10235A 55%,#132E78 100%)}
+  .banda-azul .titulo .eti{color:#7EA2FF}
+  .banda-azul .titulo h2{color:#fff}
+  .banda-azul .titulo p{color:#B8C6EA}
+  .banda-azul .tel-chico{box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,255,255,.08) inset}
+  .banda-azul figcaption span{color:#B8C6EA !important}
+  .banda-azul figcaption span:first-child{color:#fff !important}
+  /* Galería de capturas */
+  .galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;justify-items:center}
+  /* Teléfono más grande, mostrado solo hasta la mitad y desvanecido abajo */
+  .galeria .corte{position:relative;width:340px;height:470px;overflow:hidden;padding:24px 20px 0;
+    -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+  .galeria .tel-chico{width:300px;height:640px;border-radius:44px;background:#0B0F1C;padding:11px;box-shadow:0 30px 60px rgba(13,27,62,.28);transition:transform .4s ease}
+  .galeria figure:hover .tel-chico{transform:translateY(-10px)}
+  .galeria .tel-chico .pantalla{border-radius:34px;padding:0}
+  .galeria .tel-chico .pantalla > .fp,.galeria .tel-chico .pantalla > .fp-recibo{zoom:1.14;height:calc(100% / 1.14)}
+  .galeria figcaption{margin-top:-6px;position:relative}
+  .galeria figcaption{text-align:center;font-weight:700}
+  .galeria figcaption span{display:block;font-weight:500;color:var(--gris);font-size:14px}
+  @media (max-width:980px){.galeria{grid-template-columns:1fr}}
+
+  /* ── Secciones ── */
+  section{padding:90px 0}
+  .titulo{text-align:center;max-width:720px;margin:0 auto 50px}
+  .titulo .eti{color:var(--azul);font-weight:800;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+  .titulo h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-1px;line-height:1.15;margin:10px 0 12px}
+  .titulo p{color:var(--gris);font-size:17px}
+
+  .franja{margin-top:-55px;position:relative;z-index:3}
+  .franja .caja{background:#fff;border-radius:24px;box-shadow:var(--sombra);display:grid;grid-template-columns:repeat(4,1fr);padding:26px}
+  .franja .item{display:flex;gap:12px;align-items:center;padding:6px 14px}
+  .franja .item+.item{border-left:1px solid var(--linea)}
+  .franja b{display:block;font-size:15px}.franja span{font-size:13px;color:var(--gris)}
+
+  .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+  .ic svg{width:23px;height:23px}
+
+  /* Apps */
+  .apps{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px}
+  .app{background:#fff;border-radius:26px;padding:30px;box-shadow:var(--sombra);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .app.principal{background:linear-gradient(155deg,var(--navy),#16307A);color:#fff;border:1px solid rgba(255,255,255,.06)}
+  .app .estado{position:absolute;top:22px;right:22px;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px}
+  .app h3{font-size:24px;letter-spacing:-.5px;margin:18px 0 4px}
+  .app .lema{font-weight:700;font-size:14px;margin-bottom:12px}
+  .app p{font-size:14.5px;color:var(--gris)}
+  .app.principal p{color:#C3CDE6}
+  .app ul{list-style:none;margin:16px 0 22px;display:grid;gap:8px;font-size:14px}
+  .app li{display:flex;gap:9px;align-items:flex-start}
+  .app li:before{content:"";width:18px;height:18px;flex-shrink:0;margin-top:2px;border-radius:6px;background:rgba(16,185,129,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/12px no-repeat}
+  .app .pie{margin-top:auto}
+  .app-icono{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
+
+  /* Funciones */
+  .funciones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fun{background:#fff;border-radius:var(--radio);padding:24px;box-shadow:var(--sombra);transition:transform .2s, box-shadow .2s}
+  .fun:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,27,62,.12)}
+  .fun h4{font-size:16px;margin:14px 0 6px}
+  .fun p{font-size:14px;color:var(--gris)}
+
+  /* Pasos */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:paso}
+  .paso{background:#fff;border-radius:var(--radio);padding:28px;box-shadow:var(--sombra);position:relative}
+  .paso:before{counter-increment:paso;content:counter(paso);position:absolute;top:-16px;left:28px;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--azul),var(--navy));color:#fff;display:grid;place-items:center;font-weight:800}
+  .paso h4{margin:14px 0 6px;font-size:17px}.paso p{color:var(--gris);font-size:14.5px}
+
+  /* Planes */
+  .planes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{background:#fff;border-radius:26px;padding:30px;box-shadow:var(--sombra);display:flex;flex-direction:column;position:relative}
+  .plan.top{background:linear-gradient(160deg,var(--navy),#1A3790);color:#fff;transform:scale(1.03)}
+  .plan .pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--ambar),#FBBF24);color:#3B2600;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 14px;white-space:nowrap}
+  .plan h3{font-size:19px}
+  .plan .para{font-size:13.5px;color:var(--gris);margin-top:2px}
+  .plan.top .para{color:#B8C6EA}
+  .precio{font-size:42px;font-weight:800;letter-spacing:-1.5px;margin:18px 0 2px}
+  .precio small{font-size:15px;font-weight:600;color:var(--gris);letter-spacing:0}
+  .plan.top .precio small{color:#B8C6EA}
+  .plan ul{list-style:none;display:grid;gap:9px;margin:18px 0 26px;font-size:14px}
+  .plan li{display:flex;gap:9px}
+  .plan li:before{content:"✓";color:var(--verde);font-weight:800}
+  .plan .btn{margin-top:auto;justify-content:center}
+  .nota-planes{text-align:center;color:var(--gris);font-size:13.5px;margin-top:26px}
+
+  /* Seguridad */
+  .seg{background:linear-gradient(160deg,var(--navy),#0A1530);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+  .seg:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(27,79,255,.4),transparent 70%);right:-120px;top:-120px}
+  .seg h2{font-size:clamp(26px,3vw,36px);letter-spacing:-1px;line-height:1.15}
+  .seg p{color:#C3CDE6;margin-top:12px}
+  .seg-lista{display:grid;gap:14px;position:relative;z-index:1}
+  .seg-item{display:flex;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px}
+  .seg-item b{display:block}.seg-item span{color:#B8C6EA;font-size:13.5px}
+
+  /* Preguntas */
+  .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+  details{background:#fff;border-radius:18px;box-shadow:var(--sombra);padding:20px 24px}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:22px;color:var(--azul);line-height:1}
+  details[open] summary:after{content:"–"}
+  details p{color:var(--gris);margin-top:10px;font-size:15px}
+
+  /* Contacto */
+  .cta{background:linear-gradient(135deg,var(--azul),#1238C9);border-radius:32px;padding:56px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;box-shadow:0 30px 60px rgba(27,79,255,.3)}
+  .cta h2{font-size:clamp(26px,3vw,38px);letter-spacing:-1px;line-height:1.15;max-width:560px}
+  .cta p{color:#D6E0FF;margin-top:10px}
+  .cta .botones{display:flex;gap:12px;flex-wrap:wrap}
+
+  footer{background:var(--navy);color:#B8C6EA;padding:60px 0 30px;margin-top:90px}
+  .pie-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+  footer h5{color:#fff;font-size:14px;margin-bottom:12px}
+  footer li{list-style:none;font-size:14px;margin-bottom:8px}
+  footer a:hover{color:#fff}
+  .pie-abajo{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .wa-flotante{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(37,211,102,.45);z-index:60}
+
+  .aparece{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .aparece.visto{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .hero-grid,.seg{grid-template-columns:1fr}
+    .apps,.planes{grid-template-columns:1fr}
+    .plan.top{transform:none}
+    .funciones{grid-template-columns:repeat(2,1fr)}
+    .franja .caja{grid-template-columns:repeat(2,1fr);gap:14px}
+    .franja .item+.item{border-left:0}
+    .pasos{grid-template-columns:1fr;gap:30px}
+    .pie-grid{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    .menu.abierto{display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:#fff;padding:20px 22px;gap:16px;box-shadow:var(--sombra)}
+    .burger{display:block}
+    .telefono{transform:none}
+    .f1{left:6px;top:auto;bottom:-18px}.f2{right:6px;bottom:-62px}
+    .seg,.cta{padding:36px 26px}
+  }
+  @media (max-width:560px){
+    .funciones{grid-template-columns:1fr}
+    .acciones .btn-azul{display:none}
+    .flotante{font-size:11px}
+    .pie-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio">
+      <span class="logo-icono">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+      </span>
+      <span>Finan<b>Pro</b><small>SOLUTIONS</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#apps" data-i18n="nav_apps">Apps</a>
+      <a href="#capturas" data-i18n="nav_capturas">La app</a>
+      <a href="#funciones" data-i18n="nav_funciones">Funciones</a>
+      <a href="#planes" data-i18n="nav_planes">Planes</a>
+      <a href="#preguntas" data-i18n="nav_preguntas">Preguntas</a>
+      <a href="#contacto" data-i18n="nav_contacto">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <select class="idioma" id="idioma" aria-label="Idioma">
+        <option value="es">ES</option><option value="pt">PT</option><option value="en">EN</option><option value="fr">FR</option>
+      </select>
+      <a class="btn btn-azul" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" data-i18n="nav_descargar">Descargar</a>
+      <button class="burger" aria-label="Menú" onclick="document.getElementById('menu').classList.toggle('abierto')">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D1B3E" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Portada ── -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pastilla"><span class="punto"></span><span data-i18n="hero_pastilla">Hecho en República Dominicana · Disponible en Google Play</span></span>
+      <h1><span data-i18n="hero_t1">Tus préstamos y cobros,</span> <span class="g" data-i18n="hero_t2">en orden y en tu bolsillo.</span></h1>
+      <p class="sub" data-i18n="hero_sub">FinanPro es la app para prestamistas que cobran en la calle: clientes, préstamos, cuotas, mora y recibos en un solo lugar. Funciona con o sin internet y crece contigo cuando sumas cobradores.</p>
+      <div class="hero-botones">
+        <a class="btn btn-azul" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4 2.8v18.4c0 .6.6 1 1.2.7l15.4-8.6c.6-.3.6-1.2 0-1.5L5.2 3.1C4.6 2.8 4 3.2 4 3.8z"/></svg>
+          <span data-i18n="btn_play">Descargar en Google Play</span>
+        </a>
+        <a class="btn btn-borde" href="https://wa.me/18093190140?text=Hola%20FinanPro%20Solutions%2C%20deseo%20informaci%C3%B3n" target="_blank" rel="noopener" data-i18n="btn_whatsapp">Hablar por WhatsApp</a>
+      </div>
+      <div class="hero-datos">
+        <div><b data-i18n="dato1_t">Sin internet</b><span data-i18n="dato1_s">cobra y se sube solo</span></div>
+        <div><b data-i18n="dato2_t">4 idiomas</b><span>ES · PT · EN · FR</span></div>
+        <div><b data-i18n="dato3_t">Hasta 5</b><span data-i18n="dato3_s">cobradores en el Plan Pro</span></div>
+      </div>
+    </div>
+
+    <div style="position:relative">
+      <div class="telefono" aria-hidden="true">
+        <div class="pantalla">
+          <span class="muesca"></span>
+          <div class="fp">
+            <div class="fp-barra">
+              <div><div class="fp-logo">FINAN<i>PRO</i></div><div class="fp-saludo"><span data-i18n="tel_saludo">Buenos días</span><b>INVERSIONES RIVERA</b></div></div>
+              <div class="fp-iconos"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1B4FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0D1B3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="fp-av"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span></div>
+            </div>
+            <div class="fp-cuerpo">
+              <div class="fp-h" data-i18n="ap_resumen">Resumen general</div>
+              <div class="fp-grande">
+                <div class="a"><div class="t"><div class="verde">● <span data-i18n="ap_cobrado">Cobrado hoy</span></div><div class="monto">RD$16,050</div></div><span class="fp-pill" style="background:rgba(16,185,129,.14)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M12 3l9 5H3z"/></svg></span><span style="color:#5B6478;margin-left:5px">›</span></div>
+                <div class="l"></div>
+                <div class="b">
+                  <div><span class="fp-mini-ic" style="background:rgba(59,130,246,.14)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2"/></svg></span><span><b>RD$3,467,998</b><small style="color:#3B82F6" data-i18n="tel_capital">Capital prestado</small></span></div>
+                  <div><span class="fp-mini-ic" style="background:rgba(245,158,11,.14)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span><b>RD$3,024,613</b><small style="color:#F59E0B" data-i18n="tel_porcobrar">Por cobrar</small></span></div>
+                </div>
+                <div class="l"></div>
+                <div class="c"><span class="fp-mini-ic" style="background:rgba(244,63,94,.14);width:16px;height:16px"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><b data-i18n="ap_salientes">Salientes y cobros</b><span>· <span data-i18n="ap_actividad">Actividad del día</span></span><span style="margin-left:auto;color:#F43F5E">›</span></div>
+              </div>
+              <div class="fp-h" data-i18n="ap_cobroshoy">Cobros de hoy</div>
+              <div class="fp-ambar"><span class="ci"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><div style="flex:1"><small data-i18n="tel_pendientes">13 cobros pendientes hoy</small><b>RD$16,140</b></div><span style="color:#5B6478">›</span></div>
+              <div class="fp-fila-h"><div class="fp-h" data-i18n="ap_acciones">Acciones rápidas</div><span class="fp-dpill">Data FinanPro</span></div>
+              <div class="fp-accs">
+                <div class="fp-acc" style="background:#EEF2FF;color:#1B4FFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B4FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span data-i18n="tel_acc1">Nuevo cliente</span></div>
+                <div class="fp-acc" style="background:#E8FAF3;color:#10B981"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="17" y1="15" x2="17" y2="19"/><line x1="15" y1="17" x2="19" y2="17"/></svg><span data-i18n="tel_acc2">Nuevo préstamo</span></div>
+                <div class="fp-acc" style="background:#FFEEF1;color:#F43F5E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg><span data-i18n="tel_acc3">Agregar gasto</span></div>
+              </div>
+              <div class="fp-fila-h"><div class="fp-h" data-i18n="ap_recordatorios">Recordatorios</div><span class="fp-dpill" style="color:#1B4FFF;background:rgba(27,79,255,.1);border:0">+ <span data-i18n="ap_agregar">Agregar</span></span></div>
+              <div class="fp-rec">🔔<br><span data-i18n="ap_norec">No hay recordatorios pendientes</span></div>
+            </div>
+            <div class="fp-nav">
+  <div class="sel"><span class="burbuja"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></span><span data-i18n="ap_inicio">Inicio</span></div>
+  <div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B6478" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span data-i18n="ap_clientes">Clientes</span></div>
+  <div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B6478" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span data-i18n="ap_prestamos">Préstamos</span></div>
+  <div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B6478" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span data-i18n="ap_cobros">Cobros</span></div>
+  <div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B6478" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i18n="ap_mas">Más</span></div>
+</div>
+          </div>
+        </div>
+      </div>
+      <div class="flotante f1"><i style="background:#25D366"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i><span data-i18n="flot1">Recibo enviado por WhatsApp</span></div>
+      <div class="flotante f2"><i style="background:#1B4FFF"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></i><span data-i18n="flot2">Guardado sin internet ✓</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Franja de beneficios ── -->
+<div class="wrap franja">
+  <div class="caja">
+    <div class="item"><span class="ic" style="background:#EEF2FF"><svg viewBox="0 0 24 24" fill="none" stroke="#1B4FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span><div><b data-i18n="f1_t">Con o sin internet</b><span data-i18n="f1_s">Nada se pierde en la calle</span></div></div>
+    <div class="item"><span class="ic" style="background:#ECFDF5"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span><div><b data-i18n="f2_t">Recibos al instante</b><span data-i18n="f2_s">Bluetooth, PDF o WhatsApp</span></div></div>
+    <div class="item"><span class="ic" style="background:#FFF7E8"><svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b data-i18n="f3_t">Equipo con permisos</b><span data-i18n="f3_s">Cada cobrador ve lo suyo</span></div></div>
+    <div class="item"><span class="ic" style="background:#FFF1F2"><svg viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div><b data-i18n="f4_t">Dinero blindado</b><span data-i18n="f4_s">Saldos verificados en el servidor</span></div></div>
+  </div>
+</div>
+
+<!-- ── Apps ── -->
+<section id="apps">
+  <div class="wrap">
+    <div class="titulo aparece">
+      <span class="eti" data-i18n="apps_eti">Nuestras apps</span>
+      <h2 data-i18n="apps_t">Una familia de apps para negocios que cobran</h2>
+      <p data-i18n="apps_s">Cada app resuelve algo concreto de tu negocio. Todas son simples de usar, funcionan sin internet y te atendemos directo por WhatsApp.</p>
+    </div>
+    <div class="apps">
+      <div class="app principal aparece">
+        <span class="estado" style="background:rgba(16,185,129,.18);color:#6EE7B7" data-i18n="disponible">● Disponible</span>
+        <span class="app-icono" style="background:linear-gradient(135deg,#2E5BFF,#1B4FFF);box-shadow:0 10px 24px rgba(27,79,255,.45)">F</span>
+        <h3>FinanPro</h3>
+        <div class="lema" style="color:#7EA2FF" data-i18n="fp_lema">Préstamos y cobros</div>
+        <p data-i18n="fp_desc">La app principal. Para prestamistas que manejan cartera de clientes y cobran a diario, semanal, quincenal o mensual.</p>
+        <ul>
+          <li data-i18n="fp_1">Cuotas, rédito (solo interés), mora automática y renovaciones</li>
+          <li data-i18n="fp_2">Recibos con número, copias y firma de contrato en el teléfono</li>
+          <li data-i18n="fp_3">Cobradores con rutas, metas, cuadre y cierre del día</li>
+          <li data-i18n="fp_4">Reportes, salud financiera y auditoría</li>
+        </ul>
+        <div class="pie"><a class="btn btn-claro" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" data-i18n="btn_play">Descargar en Google Play</a></div>
+      </div>
+
+      <div class="app aparece">
+        <span class="estado" style="background:#ECFDF5;color:#059669" data-i18n="disponible">● Disponible</span>
+        <span class="app-icono" style="background:linear-gradient(135deg,#F59E0B,#EA580C)">N</span>
+        <h3>Negocio Pro</h3>
+        <div class="lema" style="color:#EA580C" data-i18n="np_lema">Ventas, fiados e inventario</div>
+        <p data-i18n="np_desc">Para colmados, tiendas, ferreterías, cafeterías y cualquier negocio de ventas.</p>
+        <ul>
+          <li data-i18n="np_1">Punto de venta rápido</li>
+          <li data-i18n="np_2">Fiados, apartados y encargos</li>
+          <li data-i18n="np_3">Gastos y cierre del día</li>
+        </ul>
+        <div class="pie"><a class="btn btn-claro" href="https://play.google.com/store/apps/details?id=com.finanprosolutions.negociopro" target="_blank" rel="noopener" data-i18n="btn_ver_play">Ver en Google Play</a></div>
+      </div>
+
+      <div class="app aparece">
+        <span class="estado" style="background:#EEF2FF;color:#1B4FFF" data-i18n="pronto">● Muy pronto</span>
+        <span class="app-icono" style="background:#0B0B0C;color:#30D158;font-size:26px">三</span>
+        <h3>Cobry</h3>
+        <div class="lema" style="color:#16A34A" data-i18n="cb_lema">Clientes y cobros</div>
+        <p data-i18n="cb_desc">Simple y elegante para cualquier negocio: ventas, servicios, fiados, apartados y préstamos, sin inventario.</p>
+        <ul>
+          <li data-i18n="cb_1">Abonos, adelantos y atrasos</li>
+          <li data-i18n="cb_2">Recibos e impresora Bluetooth</li>
+          <li data-i18n="cb_3">Funciona sin internet</li>
+        </ul>
+        <div class="pie"><a class="btn btn-claro" href="https://wa.me/18093190140?text=Hola%2C%20quiero%20saber%20cu%C3%A1ndo%20sale%20Cobry" target="_blank" rel="noopener" data-i18n="btn_avisar">Avísame cuando salga</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Así se ve FinanPro (pantallas reales, datos de ejemplo) ── -->
+<section id="capturas" class="banda-azul">
+  <div class="wrap">
+    <div class="titulo aparece">
+      <span class="eti" data-i18n="cap_eti">Así se ve FinanPro</span>
+      <h2 data-i18n="cap_t">Elegante, claro y fácil de usar en la calle</h2>
+      <p data-i18n="cap_s">Pantallas de la app con datos de ejemplo.</p>
+    </div>
+    <div class="galeria">
+      <figure class="aparece"><div class="corte"><div class="tel-chico" aria-hidden="true"><div class="pantalla"><span class="muesca"></span><div class="fp">
+  <div class="fp-titulo">←&nbsp; <span data-i18n="ap_actividad">Actividad del día</span></div>
+  <div class="fp-busca">🔍 <span data-i18n="ap_buscar">Buscar por nombre, teléfono, cédula…</span></div>
+  <div class="fp-prog"><div class="r"><span data-i18n="ap_cobradoshoy">5 de 18 cobrados hoy</span><b>RD$9,000 / RD$25,140</b></div><div class="bar"><i></i></div><div style="text-align:right;color:#F59E0B;font-weight:700;margin-top:3px" data-i18n="ap_13pend">13 pendientes</div></div>
+  <div class="fp-cc" style="background:#FFF1F2"><div class="t"><span class="ini" style="background:#F43F5E22;color:#F43F5E">M</span><div class="n">MARÍA FERNÁNDEZ<small>Cuota RD$500 • Saldo RD$4,500</small></div><span class="fp-chip" style="background:#F43F5E22;color:#F43F5E">Vencido 3 semanas</span></div><div class="acc"><div class="fp-redondos"><i style="background:#E0E7FF"></i><i style="background:#DBEAFE"></i><i style="background:#DCFCE7"></i></div><span class="bt" style="background:#F43F5E" data-i18n="ap_cobrar">Cobrar</span></div></div>
+  <div class="fp-cc" style="background:#FFF8EC"><div class="t"><span class="ini" style="background:#F59E0B22;color:#F59E0B">C</span><div class="n">CARLOS PEÑA<small>Cuota RD$1,000 • Saldo RD$9,000</small></div><span class="fp-chip" style="background:#F59E0B22;color:#F59E0B">Vence hoy</span></div><div class="acc"><div class="fp-redondos"><i style="background:#E0E7FF"></i><i style="background:#DBEAFE"></i><i style="background:#DCFCE7"></i></div><span class="bt" style="background:#F59E0B" data-i18n="ap_cobrar">Cobrar</span></div></div>
+  <div class="fp-cc" style="background:#FFF8EC"><div class="t"><span class="ini" style="background:#F59E0B22;color:#F59E0B">L</span><div class="n">LUIS MARTÍNEZ<small>Cuota RD$2,000 • Saldo RD$14,000</small></div><span class="fp-chip" style="background:#F59E0B22;color:#F59E0B">Atrasado 2 días</span></div><div class="acc"><div class="fp-redondos"><i style="background:#E0E7FF"></i><i style="background:#DBEAFE"></i><i style="background:#DCFCE7"></i></div><span class="bt" style="background:#F59E0B" data-i18n="ap_cobrar">Cobrar</span></div></div>
+  <div class="fp-cc" style="background:#ECFDF5"><div class="t"><span class="ini" style="background:#10B98122;color:#10B981">A</span><div class="n">ANA ROSARIO<small>Cuota RD$750 • Saldo RD$3,000</small></div><span class="fp-chip" style="background:#10B98122;color:#10B981">✅ Cobrado</span></div><div class="acc"><div class="fp-redondos"><i style="background:#E0E7FF"></i><i style="background:#DBEAFE"></i><i style="background:#DCFCE7"></i></div><span class="bt" style="background:#10B981" data-i18n="ap_cobrar">Cobrar</span></div></div>
+</div></div></div></div><figcaption><span data-i18n="cap1_t" style="color:var(--texto);font-weight:700;font-size:16px">Cobros del día</span><span data-i18n="cap1_s">Quién debe hoy, quién está atrasado y quién ya pagó</span></figcaption></figure>
+      <figure class="aparece"><div class="corte"><div class="tel-chico" aria-hidden="true"><div class="pantalla"><span class="muesca"></span><div class="fp-recibo">
+  <div class="tt" data-i18n="ap_recibo">RECIBO DE PAGO</div>
+  <div class="fp-papel">
+    <div class="marca">INVERSIONES RIVERA</div>
+    <div class="emp">INVERSIONES RIVERA</div>
+    <div class="tel">📞 809-555-0123</div>
+    <div class="cli"><b><span data-i18n="ap_nombre">Nombre:</span> CARLOS PEÑA</b><br><span data-i18n="ap_doc">Cédula: 00*******45</span><br><span data-i18n="ap_desde">Préstamo #128 desde: 3 de noviembre de 2026</span></div>
+    <div class="m">RD$1,000</div>
+    <div class="tp" data-i18n="ap_tipo">Pago cuota 4</div>
+    <div class="fl"><span data-i18n="ap_saldo">Saldo restante:</span><b>RD$9,000</b></div>
+    <div class="fl"><span data-i18n="ap_cuotas">Cuotas pagadas:</span><b>4 / 13</b></div>
+    <div class="fl"><span data-i18n="ap_estado">Estado:</span><b style="color:#1B4FFF" data-i18n="ap_aldia">Al día ✓</b></div>
+    <div class="fl"><span data-i18n="ap_fecha">Fecha de abono:</span><b data-i18n="ap_fechav">24 de noviembre de 2026</b></div>
+    <div class="fl"><span data-i18n="ap_medio">Medio de pago:</span><b data-i18n="ap_efectivo">Efectivo</b></div>
+    <div class="num" data-i18n="ap_num">Recibo N.º 7F3A2C91</div>
+    <div class="gr" data-i18n="ap_gracias">¡Gracias por su pago!</div>
+  </div>
+  <div class="fp-bt-recibo" data-i18n="ap_compartir">COMPARTIR RECIBO</div>
+</div></div></div></div><figcaption><span data-i18n="cap2_t" style="color:var(--texto);font-weight:700;font-size:16px">Recibo al instante</span><span data-i18n="cap2_s">Imprímelo o envíalo por WhatsApp</span></figcaption></figure>
+      <figure class="aparece"><div class="corte"><div class="tel-chico" aria-hidden="true"><div class="pantalla"><span class="muesca"></span><div class="fp">
+  <div class="fp-titulo">←&nbsp; <span data-i18n="ap_detalle">Detalle del préstamo</span></div>
+  <div class="fp-cuerpo">
+    <div style="font-size:8px;color:#5B6478;margin:-2px 0 8px">👤 LUIS MARTÍNEZ</div>
+    <div class="fp-prog-card">
+      <div class="h"><span><span data-i18n="ap_progreso">Progreso del préstamo</span> <small style="color:#5B6478">#142</small></span><span class="cobrar" data-i18n="ap_cobrar">Cobrar</span></div>
+      <div style="margin-top:6px"><span class="fp-chip" style="background:#FFF7E8;color:#F59E0B" data-i18n="ap_atr2">Atrasado 2 días</span></div>
+      <div style="height:5px;border-radius:3px;background:#E6EAF2;margin-top:8px"><i style="display:block;height:100%;width:46%;border-radius:3px;background:#10B981"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:7.8px;color:#5B6478;margin-top:5px"><span data-i18n="ap_6de13">6 de 13 cuotas pagadas</span><b style="color:#10B981">46%</b></div>
+    </div>
+    <div class="fp-kpis">
+      <div style="background:#EEF2FF"><b style="color:#1B4FFF">RD$20,000</b><span data-i18n="ap_k1">Capital</span></div>
+      <div style="background:#FFF7E8"><b style="color:#F59E0B">RD$26,000</b><span data-i18n="ap_k2">Total a pagar</span></div>
+      <div style="background:#FFF1F2"><b style="color:#F43F5E">RD$14,000</b><span data-i18n="ap_k3">Saldo</span></div>
+    </div>
+    <div class="fp-det">
+      <div class="fl"><span data-i18n="ap_d1">Cuota Semanal</span><b>RD$2,000</b></div>
+      <div class="fl"><span data-i18n="ap_d2">Interés</span><b>30.0%</b></div>
+      <div class="fl"><span data-i18n="ap_d3">Cuotas restantes</span><b>7</b></div>
+      <div class="fl"><span data-i18n="ap_d4">Próxima cuota</span><b>RD$2,000 · 01/12</b></div>
+      <div class="fl"><span data-i18n="ap_d5">Capital pagado</span><b style="color:#1B4FFF">RD$9,231</b></div>
+      <div class="fl"><span data-i18n="ap_d6">Interés pagado</span><b style="color:#F59E0B">RD$2,769</b></div>
+      <div class="fl"><span data-i18n="ap_d7">Total pagado</span><b style="color:#10B981">RD$12,000</b></div>
+    </div>
+  </div>
+</div></div></div></div><figcaption><span data-i18n="cap3_t" style="color:var(--texto);font-weight:700;font-size:16px">Cada préstamo, al detalle</span><span data-i18n="cap3_s">Progreso, saldo, capital e interés pagado</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ── Funciones de FinanPro ── -->
+<section id="funciones" style="padding-top:20px">
+  <div class="wrap">
+    <div class="titulo aparece">
+      <span class="eti" data-i18n="fun_eti">FinanPro por dentro</span>
+      <h2 data-i18n="fun_t">Todo lo que necesitas para prestar y cobrar con confianza</h2>
+      <p data-i18n="fun_s">Pensado para el trabajo real en la calle: rápido, claro y sin errores en el dinero.</p>
+    </div>
+    <div class="funciones">
+      <div class="fun aparece"><span class="ic" style="background:#EEF2FF"><svg viewBox="0 0 24 24" fill="none" stroke="#1B4FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span><h4 data-i18n="fn1_t">Cobro seguro</h4><p data-i18n="fn1_s">Ves qué cuotas se pagan y la mora antes de confirmar. Avisa si ese cliente ya pagó hoy.</p></div>
+      <div class="fun aparece"><span class="ic" style="background:#ECFDF5"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span><h4 data-i18n="fn2_t">Recibos y contratos</h4><p data-i18n="fn2_s">Recibo con número y marca de COPIA. Contrato con firma en el teléfono.</p></div>
+      <div class="fun aparece"><span class="ic" style="background:#FFF7E8"><svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><h4 data-i18n="fn3_t">Mora automática</h4><p data-i18n="fn3_s">Días de gracia, feriados y domingos libres. La mora crece sola mientras haya atraso.</p></div>
+      <div class="fun aparece"><span class="ic" style="background:#F5F3FF"><svg viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span><h4 data-i18n="fn4_t">Renovaciones</h4><p data-i18n="fn4_s">Renueva con desglose claro: saldo anterior, mora y dinero entregado.</p></div>
+      <div class="fun aparece"><span class="ic" style="background:#FFF1F2"><svg viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><h4 data-i18n="fn5_t">Rutas y GPS</h4><p data-i18n="fn5_s">Ubicación del cliente y del cobro. Abre Google Maps o Waze con un toque.</p></div>
+      <div class="fun aparece"><span class="ic" style="background:#EEF2FF"><svg viewBox="0 0 24 24" fill="none" stroke="#1B4FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><h4 data-i18n="fn6_t">Reportes y salud</h4><p data-i18n="fn6_s">Ganancias, cartera por antigüedad, retorno de inversión y salud de los datos.</p></div>
+      <div class="fun aparece"><span class="ic" style="background:#ECFDF5"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><h4 data-i18n="fn7_t">WhatsApp</h4><p data-i18n="fn7_s">Recordatorios, cartas de saldo y envío masivo con plantillas.</p></div>
+      <div class="fun aparece"><span class="ic" style="background:#FFF7E8"><svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><h4 data-i18n="fn8_t">4 idiomas</h4><p data-i18n="fn8_s">Español, portugués, inglés y francés. El contrato sale en el idioma de tu país.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Cómo empezar ── -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="titulo aparece">
+      <span class="eti" data-i18n="pa_eti">Empieza hoy</span>
+      <h2 data-i18n="pa_t">En 3 pasos ya estás cobrando</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso aparece"><h4 data-i18n="pa1_t">Descarga y regístrate</h4><p data-i18n="pa1_s">Baja FinanPro de Google Play y crea tu cuenta con tu país, nombre y correo.</p></div>
+      <div class="paso aparece"><h4 data-i18n="pa2_t">Agrega tus clientes</h4><p data-i18n="pa2_s">Uno por uno o tráelos de Excel en minutos. Crea sus préstamos y la app arma las cuotas.</p></div>
+      <div class="paso aparece"><h4 data-i18n="pa3_t">Cobra y comparte recibos</h4><p data-i18n="pa3_s">Cobra con un toque, imprime o envía el recibo, y mira tu día cuadrado al cerrar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Planes ── -->
+<section id="planes" style="padding-top:30px">
+  <div class="wrap">
+    <div class="titulo aparece">
+      <span class="eti" data-i18n="pl_eti">Planes de FinanPro</span>
+      <h2 data-i18n="pl_t">Precios claros que crecen contigo</h2>
+      <p data-i18n="pl_s">Paga desde la app con Google Play. Cancela cuando quieras.</p>
+    </div>
+    <div class="planes">
+      <div class="plan aparece">
+        <h3 data-i18n="p1_t">Principiante</h3>
+        <div class="para" data-i18n="p1_s">Para quien está empezando</div>
+        <div class="precio">US$1 <small data-i18n="p1_u">pago único</small></div>
+        <ul>
+          <li data-i18n="p1_1">Menos de 50 clientes</li>
+          <li data-i18n="p1_2">Todas las funciones de cobro</li>
+          <li data-i18n="p1_3">La tarifa crece con tus clientes</li>
+        </ul>
+        <a class="btn btn-claro" style="border:1.5px solid #E6EAF2" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" data-i18n="p_btn">Empezar</a>
+      </div>
+      <div class="plan aparece">
+        <h3 data-i18n="p2_t">Básico</h3>
+        <div class="para" data-i18n="p2_s">Para ti solo</div>
+        <div class="precio">US$9.99 <small data-i18n="mes">/mes</small></div>
+        <ul>
+          <li data-i18n="p2_1">Clientes y préstamos ilimitados</li>
+          <li data-i18n="p2_2">Cobros, recibos y contratos</li>
+          <li data-i18n="p2_3">Reportes y gastos</li>
+          <li data-i18n="p2_4">Funciona sin internet</li>
+          <li data-i18n="p2_5">Respaldo en la nube</li>
+        </ul>
+        <a class="btn btn-claro" style="border:1.5px solid #E6EAF2" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" data-i18n="p_btn">Empezar</a>
+      </div>
+      <div class="plan top aparece">
+        <span class="pop" data-i18n="p3_pop">MÁS POPULAR</span>
+        <h3>Pro</h3>
+        <div class="para" data-i18n="p3_s">Con equipo de cobradores</div>
+        <div class="precio">US$24.99 <small data-i18n="mes">/mes</small></div>
+        <ul>
+          <li data-i18n="p3_1">Todo lo del Básico</li>
+          <li data-i18n="p3_2">Hasta 5 cobradores</li>
+          <li data-i18n="p3_3">Roles, permisos y rutas</li>
+          <li data-i18n="p3_4">Cuadre y cierre de caja</li>
+          <li data-i18n="p3_5">Fotos y logo en la nube</li>
+          <li data-i18n="p3_6">Auditoría completa</li>
+        </ul>
+        <a class="btn btn-azul" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" data-i18n="p3_btn">Elegir Pro</a>
+      </div>
+    </div>
+    <p class="nota-planes" data-i18n="pl_nota">Precios en dólares estadounidenses. También hay planes trimestrales, semestrales y anuales con descuento dentro de la app.</p>
+  </div>
+</section>
+
+<!-- ── Seguridad ── -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="seg aparece">
+      <div style="position:relative;z-index:1">
+        <span class="eti" style="color:#7EA2FF;font-weight:800;font-size:13px;letter-spacing:1.4px" data-i18n="sg_eti">SEGURIDAD</span>
+        <h2 data-i18n="sg_t">Tu dinero, protegido en cada cobro</h2>
+        <p data-i18n="sg_s">FinanPro revisa cada cobro en el servidor. Así, aunque dos cobradores cobren el mismo préstamo o se caiga el internet, los saldos siempre cuadran.</p>
+      </div>
+      <div class="seg-lista">
+        <div class="seg-item"><span style="font-size:22px">🔐</span><div><b data-i18n="sg1_t">PIN y permisos</b><span data-i18n="sg1_s">Cada empleado solo hace lo que tú le permites.</span></div></div>
+        <div class="seg-item"><span style="font-size:22px">🛡️</span><div><b data-i18n="sg2_t">Saldos blindados</b><span data-i18n="sg2_s">Nadie cambia un saldo o un pago sin dejar rastro.</span></div></div>
+        <div class="seg-item"><span style="font-size:22px">☁️</span><div><b data-i18n="sg3_t">Respaldo en la nube</b><span data-i18n="sg3_s">Si pierdes el teléfono, tus datos siguen ahí.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Preguntas ── -->
+<section id="preguntas" style="padding-top:30px">
+  <div class="wrap">
+    <div class="titulo aparece">
+      <span class="eti" data-i18n="fq_eti">Preguntas frecuentes</span>
+      <h2 data-i18n="fq_t">Lo que más nos preguntan</h2>
+    </div>
+    <div class="faq">
+      <details class="aparece"><summary data-i18n="q1">¿Funciona sin internet?</summary><p data-i18n="a1">Sí. Puedes cobrar, crear clientes y préstamos sin señal. Todo se guarda en el teléfono y se sube solo cuando vuelve el internet.</p></details>
+      <details class="aparece"><summary data-i18n="q2">¿Puedo tener cobradores?</summary><p data-i18n="a2">Sí, con el Plan Pro puedes tener hasta 5 cobradores, cada uno con su ruta, sus permisos y su cuadre del día.</p></details>
+      <details class="aparece"><summary data-i18n="q3">¿Puedo imprimir recibos?</summary><p data-i18n="a3">Sí. FinanPro imprime en impresoras térmicas Bluetooth directamente, y también genera el recibo en PDF o imagen para enviarlo por WhatsApp.</p></details>
+      <details class="aparece"><summary data-i18n="q4">¿Puedo traer mis clientes de otra app?</summary><p data-i18n="a4">Sí. Puedes importar tus clientes y préstamos desde un archivo de Excel o CSV en pocos minutos.</p></details>
+      <details class="aparece"><summary data-i18n="q5">¿En qué países funciona?</summary><p data-i18n="a5">En cualquier país. La app se adapta a tu moneda y a tu documento de identidad, está en 4 idiomas y el contrato sale en el idioma de tu país.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contacto ── -->
+<section id="contacto" style="padding-top:20px;padding-bottom:0">
+  <div class="wrap">
+    <div class="cta aparece">
+      <div>
+        <h2 data-i18n="ct_t">¿Listo para poner tu negocio en orden?</h2>
+        <p data-i18n="ct_s">Escríbenos por WhatsApp: te ayudamos a empezar y te respondemos rápido, sin intermediarios.</p>
+      </div>
+      <div class="botones">
+        <a class="btn btn-verde" href="https://wa.me/18093190140?text=Hola%20FinanPro%20Solutions%2C%20deseo%20informaci%C3%B3n" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+          <span data-i18n="btn_whatsapp">Hablar por WhatsApp</span>
+        </a>
+        <a class="btn btn-claro" href="mailto:finanprosolutions@gmail.com" data-i18n="btn_correo">Enviar correo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <a class="logo" href="#inicio" style="color:#fff">
+          <span class="logo-icono"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+          <span>Finan<b>Pro</b><small style="color:#8EA0CC">SOLUTIONS</small></span>
+        </a>
+        <p style="margin-top:14px;font-size:14px;max-width:300px" data-i18n="pie_desc">Creamos software de gestión para prestamistas y pequeños negocios de Latinoamérica y el Caribe.</p>
+      </div>
+      <div>
+        <h5 data-i18n="pie_apps">Apps</h5>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener">FinanPro</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.finanprosolutions.negociopro" target="_blank" rel="noopener">Negocio Pro</a></li>
+          <li>Cobry <span style="font-size:11px;color:#7EA2FF" data-i18n="pronto_corto">(muy pronto)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="pie_contacto">Contacto</h5>
+        <ul>
+          <li><a href="https://wa.me/18093190140" target="_blank" rel="noopener">+1 809 319 0140</a></li>
+          <li><a href="mailto:finanprosolutions@gmail.com">finanprosolutions@gmail.com</a></li>
+          <li data-i18n="pie_pais">República Dominicana</li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="pie_legal">Políticas de privacidad</h5>
+        <ul>
+          <li><a href="https://www.freeprivacypolicy.com/live/d09fdf2f-abaa-4d76-a8c4-2c58272081fe" target="_blank" rel="noopener" data-i18n="pol_fp">Política de FinanPro</a></li>
+          <li><a href="https://finanprojf.github.io/finanpro-privacy/" target="_blank" rel="noopener" data-i18n="pol_otras">Otras apps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-abajo">
+      <span>© <span id="anio">2026</span> FinanPro Solutions. <span data-i18n="derechos">Todos los derechos reservados.</span></span>
+      <span data-i18n="hecho">Hecho con ❤️ en República Dominicana</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flotante" href="https://wa.me/18093190140?text=Hola%20FinanPro%20Solutions%2C%20deseo%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+</a>
+
+<script>
+// ── Traducciones (el español está en el HTML) ──
+const T = {
+  pt: {
+    nav_capturas:"O app",ap_inicio:"Início",ap_clientes:"Clientes",ap_prestamos:"Empréstimos",ap_cobros:"Cobranças",ap_mas:"Mais",ap_resumen:"Resumo geral",ap_cobrado:"Recebido hoje",ap_salientes:"Vencimentos e cobranças",ap_actividad:"Atividade do dia",ap_cobroshoy:"Cobranças de hoje",ap_acciones:"Ações rápidas",ap_recordatorios:"Lembretes",ap_agregar:"Adicionar",ap_norec:"Nenhum lembrete pendente",ap_cobrar:"Cobrar",ap_buscar:"Buscar por nome, telefone, documento…",ap_cobradoshoy:"5 de 18 cobrados hoje",ap_13pend:"13 pendentes",ap_recibo:"RECIBO DE PAGAMENTO",ap_nombre:"Nome:",ap_doc:"Documento: 00*******45",ap_desde:"Empréstimo #128 desde: 3 de novembro de 2026",ap_tipo:"Pagamento parcela 4",ap_saldo:"Saldo restante:",ap_cuotas:"Parcelas pagas:",ap_estado:"Situação:",ap_aldia:"Em dia ✓",ap_fecha:"Data do pagamento:",ap_fechav:"24 de novembro de 2026",ap_medio:"Forma de pagamento:",ap_efectivo:"Dinheiro",ap_num:"Recibo Nº 7F3A2C91",ap_gracias:"Obrigado pelo seu pagamento!",ap_compartir:"COMPARTILHAR RECIBO",ap_detalle:"Detalhes do empréstimo",ap_progreso:"Progresso do empréstimo",ap_atr2:"Atrasado 2 dias",ap_6de13:"6 de 13 parcelas pagas",ap_k1:"Capital",ap_k2:"Total a pagar",ap_k3:"Saldo",ap_d1:"Parcela Semanal",ap_d2:"Juros",ap_d3:"Parcelas restantes",ap_d4:"Próxima parcela",ap_d5:"Capital pago",ap_d6:"Juros pagos",ap_d7:"Total pago",cap_eti:"Assim é o FinanPro",cap_t:"Elegante, claro e fácil de usar na rua",cap_s:"Telas do app com dados de exemplo.",cap1_t:"Cobranças do dia",cap1_s:"Quem deve hoje, quem está atrasado e quem já pagou",cap2_t:"Recibo na hora",cap2_s:"Imprima ou envie pelo WhatsApp",cap3_t:"Cada empréstimo em detalhe",cap3_s:"Progresso, saldo, capital e juros pagos",
+    nav_apps:"Apps",nav_funciones:"Recursos",nav_planes:"Planos",nav_preguntas:"Perguntas",nav_contacto:"Contato",nav_descargar:"Baixar",
+    hero_pastilla:"Feito na República Dominicana · Disponível no Google Play",hero_t1:"Seus empréstimos e cobranças,",hero_t2:"organizados e no seu bolso.",
+    hero_sub:"FinanPro é o app para quem empresta dinheiro e cobra na rua: clientes, empréstimos, parcelas, multas e recibos em um só lugar. Funciona com ou sem internet e cresce com você quando chegam os cobradores.",
+    btn_play:"Baixar no Google Play",btn_whatsapp:"Falar no WhatsApp",dato1_t:"Sem internet",dato1_s:"cobra e envia sozinho",dato2_t:"4 idiomas",dato3_t:"Até 5",dato3_s:"cobradores no Plano Pro",
+    tel_saludo:"Bom dia",tel_cobrado:"● Recebido hoje",tel_capital:"Capital emprestado",tel_porcobrar:"A receber",tel_pendientes:"13 cobranças pendentes hoje",tel_acc1:"Novo cliente",tel_acc2:"Novo empréstimo",tel_acc3:"Adicionar despesa",tel_c1:"Parcela RD$1,000 · Semanal",tel_c2:"Parcela RD$300 · Saldo RD$2,970",tel_c3:"Parcela RD$2,000 · Hoje",tel_aldia:"Em dia",tel_atrasado:"Atrasado",tel_hoy:"Vence hoje",
+    flot1:"Recibo enviado pelo WhatsApp",flot2:"Salvo sem internet ✓",
+    f1_t:"Com ou sem internet",f1_s:"Nada se perde na rua",f2_t:"Recibos na hora",f2_s:"Bluetooth, PDF ou WhatsApp",f3_t:"Equipe com permissões",f3_s:"Cada cobrador vê o que é seu",f4_t:"Dinheiro blindado",f4_s:"Saldos verificados no servidor",
+    apps_eti:"Nossos apps",apps_t:"Uma família de apps para negócios que cobram",apps_s:"Cada app resolve algo concreto do seu negócio. Todos são simples, funcionam sem internet e atendemos você direto pelo WhatsApp.",
+    disponible:"● Disponível",pronto:"● Em breve",fp_lema:"Empréstimos e cobranças",fp_desc:"O app principal. Para quem empresta e cobra diária, semanal, quinzenal ou mensalmente.",
+    fp_1:"Parcelas, só juros, multa automática e renovações",fp_2:"Recibos com número, cópias e contrato assinado no celular",fp_3:"Cobradores com rotas, metas e fechamento do dia",fp_4:"Relatórios, saúde financeira e auditoria",
+    np_lema:"Vendas, fiado e estoque",np_desc:"Para mercadinhos, lojas, ferragens, cafeterias e qualquer negócio de vendas.",np_1:"Ponto de venda rápido",np_2:"Fiado, reservas e encomendas",np_3:"Despesas e fechamento do dia",btn_ver_play:"Ver no Google Play",
+    cb_lema:"Clientes e cobranças",cb_desc:"Simples e elegante para qualquer negócio: vendas, serviços, fiado, reservas e empréstimos, sem estoque.",cb_1:"Abonos, adiantamentos e atrasos",cb_2:"Recibos e impressora Bluetooth",cb_3:"Funciona sem internet",btn_avisar:"Me avise quando sair",
+    fun_eti:"FinanPro por dentro",fun_t:"Tudo o que você precisa para emprestar e cobrar com confiança",fun_s:"Pensado para o trabalho real na rua: rápido, claro e sem erros no dinheiro.",
+    fn1_t:"Cobrança segura",fn1_s:"Veja quais parcelas são pagas e a multa antes de confirmar. Avisa se o cliente já pagou hoje.",fn2_t:"Recibos e contratos",fn2_s:"Recibo com número e marca de CÓPIA. Contrato assinado no celular.",fn3_t:"Multa automática",fn3_s:"Dias de carência, feriados e domingos livres. A multa cresce sozinha enquanto houver atraso.",fn4_t:"Renovações",fn4_s:"Renove com detalhe claro: saldo anterior, multa e dinheiro entregue.",fn5_t:"Rotas e GPS",fn5_s:"Localização do cliente e da cobrança. Abre Google Maps ou Waze com um toque.",fn6_t:"Relatórios e saúde",fn6_s:"Lucros, carteira por antiguidade, retorno do investimento e saúde dos dados.",fn7_t:"WhatsApp",fn7_s:"Lembretes, cartas de saldo e envio em massa com modelos.",fn8_t:"4 idiomas",fn8_s:"Espanhol, português, inglês e francês. O contrato sai no idioma do seu país.",
+    pa_eti:"Comece hoje",pa_t:"Em 3 passos você já está cobrando",pa1_t:"Baixe e cadastre-se",pa1_s:"Baixe o FinanPro no Google Play e crie sua conta com país, nome e e-mail.",pa2_t:"Adicione seus clientes",pa2_s:"Um por um ou traga do Excel em minutos. Crie os empréstimos e o app monta as parcelas.",pa3_t:"Cobre e compartilhe recibos",pa3_s:"Cobre com um toque, imprima ou envie o recibo e veja seu dia fechado.",
+    pl_eti:"Planos do FinanPro",pl_t:"Preços claros que crescem com você",pl_s:"Pague pelo app com o Google Play. Cancele quando quiser.",p1_t:"Iniciante",p1_s:"Para quem está começando",p1_u:"pagamento único",p1_1:"Menos de 50 clientes",p1_2:"Todas as funções de cobrança",p1_3:"A tarifa cresce com seus clientes",p_btn:"Começar",
+    p2_t:"Básico",p2_s:"Só para você",mes:"/mês",p2_1:"Clientes e empréstimos ilimitados",p2_2:"Cobranças, recibos e contratos",p2_3:"Relatórios e despesas",p2_4:"Funciona sem internet",p2_5:"Backup na nuvem",
+    p3_pop:"MAIS POPULAR",p3_s:"Com equipe de cobradores",p3_1:"Tudo do Básico",p3_2:"Até 5 cobradores",p3_3:"Funções, permissões e rotas",p3_4:"Fechamento de caixa",p3_5:"Fotos e logo na nuvem",p3_6:"Auditoria completa",p3_btn:"Escolher Pro",pl_nota:"Preços em dólares americanos. Também há planos trimestrais, semestrais e anuais com desconto dentro do app.",
+    sg_eti:"SEGURANÇA",sg_t:"Seu dinheiro, protegido em cada cobrança",sg_s:"O FinanPro confere cada cobrança no servidor. Assim, mesmo que dois cobradores cobrem o mesmo empréstimo ou a internet caia, os saldos sempre batem.",sg1_t:"PIN e permissões",sg1_s:"Cada funcionário só faz o que você permite.",sg2_t:"Saldos blindados",sg2_s:"Ninguém muda um saldo ou pagamento sem deixar rastro.",sg3_t:"Backup na nuvem",sg3_s:"Se perder o celular, seus dados continuam lá.",
+    fq_eti:"Perguntas frequentes",fq_t:"O que mais nos perguntam",q1:"Funciona sem internet?",a1:"Sim. Você pode cobrar, criar clientes e empréstimos sem sinal. Tudo fica salvo no celular e é enviado sozinho quando a internet volta.",q2:"Posso ter cobradores?",a2:"Sim, com o Plano Pro você pode ter até 5 cobradores, cada um com sua rota, permissões e fechamento do dia.",q3:"Posso imprimir recibos?",a3:"Sim. O FinanPro imprime direto em impressoras térmicas Bluetooth e também gera o recibo em PDF ou imagem para enviar pelo WhatsApp.",q4:"Posso trazer meus clientes de outro app?",a4:"Sim. Você pode importar clientes e empréstimos de um arquivo Excel ou CSV em poucos minutos.",q5:"Em quais países funciona?",a5:"Em qualquer país. O app se adapta à sua moeda e ao seu documento, está em 4 idiomas e o contrato sai no idioma do seu país.",
+    ct_t:"Pronto para organizar seu negócio?",ct_s:"Fale conosco pelo WhatsApp: ajudamos você a começar e respondemos rápido, sem intermediários.",btn_correo:"Enviar e-mail",
+    pie_desc:"Criamos software de gestão para quem empresta e para pequenos negócios da América Latina e do Caribe.",pie_apps:"Apps",pronto_corto:"(em breve)",pie_contacto:"Contato",pie_pais:"República Dominicana",pie_legal:"Políticas de privacidade",pol_fp:"Política do FinanPro",pol_otras:"Outros apps",derechos:"Todos os direitos reservados.",hecho:"Feito com ❤️ na República Dominicana"
+  },
+  en: {
+    nav_capturas:"The app",ap_inicio:"Home",ap_clientes:"Clients",ap_prestamos:"Loans",ap_cobros:"Collections",ap_mas:"More",ap_resumen:"Overview",ap_cobrado:"Collected today",ap_salientes:"Maturing & collections",ap_actividad:"Today's activity",ap_cobroshoy:"Today's collections",ap_acciones:"Quick actions",ap_recordatorios:"Reminders",ap_agregar:"Add",ap_norec:"No pending reminders",ap_cobrar:"Collect",ap_buscar:"Search by name, phone, ID…",ap_cobradoshoy:"5 of 18 collected today",ap_13pend:"13 pending",ap_recibo:"PAYMENT RECEIPT",ap_nombre:"Name:",ap_doc:"ID number: 00*******45",ap_desde:"Loan #128 since: November 3, 2026",ap_tipo:"Payment for installment 4",ap_saldo:"Remaining balance:",ap_cuotas:"Installments paid:",ap_estado:"Status:",ap_aldia:"Up to date ✓",ap_fecha:"Payment date:",ap_fechav:"November 24, 2026",ap_medio:"Payment method:",ap_efectivo:"Cash",ap_num:"Receipt No. 7F3A2C91",ap_gracias:"Thank you for your payment!",ap_compartir:"SHARE RECEIPT",ap_detalle:"Loan details",ap_progreso:"Loan progress",ap_atr2:"Late 2 days",ap_6de13:"6 of 13 installments paid",ap_k1:"Principal",ap_k2:"Total to pay",ap_k3:"Balance",ap_d1:"Weekly installment",ap_d2:"Interest",ap_d3:"Installments left",ap_d4:"Next installment",ap_d5:"Principal paid",ap_d6:"Interest paid",ap_d7:"Total paid",cap_eti:"This is FinanPro",cap_t:"Elegant, clear and easy to use in the field",cap_s:"App screens with sample data.",cap1_t:"Today's collections",cap1_s:"Who owes today, who is late and who already paid",cap2_t:"Instant receipt",cap2_s:"Print it or send it on WhatsApp",cap3_t:"Every loan in detail",cap3_s:"Progress, balance, principal and interest paid",
+    nav_apps:"Apps",nav_funciones:"Features",nav_planes:"Plans",nav_preguntas:"FAQ",nav_contacto:"Contact",nav_descargar:"Download",
+    hero_pastilla:"Made in the Dominican Republic · Available on Google Play",hero_t1:"Your loans and collections,",hero_t2:"organized and in your pocket.",
+    hero_sub:"FinanPro is the app for lenders who collect in the field: clients, loans, installments, late fees and receipts in one place. It works with or without internet and grows with you as you add collectors.",
+    btn_play:"Get it on Google Play",btn_whatsapp:"Chat on WhatsApp",dato1_t:"Offline",dato1_s:"collect and it syncs itself",dato2_t:"4 languages",dato3_t:"Up to 5",dato3_s:"collectors on the Pro Plan",
+    tel_saludo:"Good morning",tel_cobrado:"● Collected today",tel_capital:"Capital lent",tel_porcobrar:"Receivable",tel_pendientes:"13 collections due today",tel_acc1:"New client",tel_acc2:"New loan",tel_acc3:"Add expense",tel_c1:"Installment RD$1,000 · Weekly",tel_c2:"Installment RD$300 · Balance RD$2,970",tel_c3:"Installment RD$2,000 · Today",tel_aldia:"Up to date",tel_atrasado:"Late",tel_hoy:"Due today",
+    flot1:"Receipt sent on WhatsApp",flot2:"Saved offline ✓",
+    f1_t:"Online or offline",f1_s:"Nothing gets lost in the field",f2_t:"Instant receipts",f2_s:"Bluetooth, PDF or WhatsApp",f3_t:"Team with permissions",f3_s:"Each collector sees their own",f4_t:"Protected money",f4_s:"Balances checked on the server",
+    apps_eti:"Our apps",apps_t:"A family of apps for businesses that collect",apps_s:"Each app solves something specific for your business. They're simple, work offline and we help you directly on WhatsApp.",
+    disponible:"● Available",pronto:"● Coming soon",fp_lema:"Loans and collections",fp_desc:"Our main app. For lenders who manage a client portfolio and collect daily, weekly, biweekly or monthly.",
+    fp_1:"Installments, interest-only, automatic late fees and renewals",fp_2:"Numbered receipts, copies and contracts signed on the phone",fp_3:"Collectors with routes, goals and daily cash close",fp_4:"Reports, financial health and audit log",
+    np_lema:"Sales, credit and inventory",np_desc:"For corner stores, shops, hardware stores, cafés and any sales business.",np_1:"Fast point of sale",np_2:"Store credit, layaways and orders",np_3:"Expenses and daily close",btn_ver_play:"See on Google Play",
+    cb_lema:"Clients and collections",cb_desc:"Simple and elegant for any business: sales, services, store credit, layaways and loans, no inventory needed.",cb_1:"Partial, early and late payments",cb_2:"Receipts and Bluetooth printer",cb_3:"Works offline",btn_avisar:"Let me know when it's out",
+    fun_eti:"Inside FinanPro",fun_t:"Everything you need to lend and collect with confidence",fun_s:"Built for real work in the field: fast, clear and no mistakes with money.",
+    fn1_t:"Safe collection",fn1_s:"See which installments get paid and the late fee before confirming. Alerts you if the client already paid today.",fn2_t:"Receipts and contracts",fn2_s:"Numbered receipts with a COPY mark. Contracts signed on the phone.",fn3_t:"Automatic late fees",fn3_s:"Grace days, holidays and Sundays off. Late fees grow on their own while overdue.",fn4_t:"Renewals",fn4_s:"Renew with a clear breakdown: previous balance, late fee and money handed out.",fn5_t:"Routes and GPS",fn5_s:"Client and payment location. Open Google Maps or Waze with one tap.",fn6_t:"Reports and health",fn6_s:"Profits, portfolio aging, return on investment and data health.",fn7_t:"WhatsApp",fn7_s:"Reminders, balance letters and bulk messages with templates.",fn8_t:"4 languages",fn8_s:"Spanish, Portuguese, English and French. Contracts come out in your country's language.",
+    pa_eti:"Start today",pa_t:"Collecting in 3 steps",pa1_t:"Download and sign up",pa1_s:"Get FinanPro on Google Play and create your account with your country, name and email.",pa2_t:"Add your clients",pa2_s:"One by one or import from Excel in minutes. Create their loans and the app builds the installments.",pa3_t:"Collect and share receipts",pa3_s:"Collect with one tap, print or send the receipt, and see your day balanced at close.",
+    pl_eti:"FinanPro plans",pl_t:"Clear pricing that grows with you",pl_s:"Pay in the app through Google Play. Cancel anytime.",p1_t:"Starter",p1_s:"For those just starting",p1_u:"one-time",p1_1:"Fewer than 50 clients",p1_2:"All collection features",p1_3:"Price grows with your clients",p_btn:"Get started",
+    p2_t:"Basic",p2_s:"Just for you",mes:"/month",p2_1:"Unlimited clients and loans",p2_2:"Collections, receipts and contracts",p2_3:"Reports and expenses",p2_4:"Works offline",p2_5:"Cloud backup",
+    p3_pop:"MOST POPULAR",p3_s:"With a team of collectors",p3_1:"Everything in Basic",p3_2:"Up to 5 collectors",p3_3:"Roles, permissions and routes",p3_4:"Daily cash count and close",p3_5:"Photos and logo in the cloud",p3_6:"Full audit log",p3_btn:"Choose Pro",pl_nota:"Prices in US dollars. Quarterly, semi-annual and annual plans with discounts are also available in the app.",
+    sg_eti:"SECURITY",sg_t:"Your money, protected on every payment",sg_s:"FinanPro checks every payment on the server. So even if two collectors collect the same loan or the internet drops, balances always match.",sg1_t:"PIN and permissions",sg1_s:"Each employee only does what you allow.",sg2_t:"Protected balances",sg2_s:"No one changes a balance or payment without leaving a trace.",sg3_t:"Cloud backup",sg3_s:"If you lose your phone, your data is still there.",
+    fq_eti:"FAQ",fq_t:"What people ask us most",q1:"Does it work offline?",a1:"Yes. You can collect and create clients and loans with no signal. Everything is saved on the phone and uploads on its own when you're back online.",q2:"Can I have collectors?",a2:"Yes, with the Pro Plan you can have up to 5 collectors, each with their own route, permissions and daily cash count.",q3:"Can I print receipts?",a3:"Yes. FinanPro prints directly to Bluetooth thermal printers, and also creates the receipt as a PDF or image to send on WhatsApp.",q4:"Can I bring my clients from another app?",a4:"Yes. You can import your clients and loans from an Excel or CSV file in a few minutes.",q5:"Which countries does it work in?",a5:"Any country. The app adapts to your currency and ID document, comes in 4 languages, and contracts come out in your country's language.",
+    ct_t:"Ready to get your business in order?",ct_s:"Message us on WhatsApp: we'll help you get started and reply fast, with no middlemen.",btn_correo:"Send email",
+    pie_desc:"We build management software for lenders and small businesses across Latin America and the Caribbean.",pie_apps:"Apps",pronto_corto:"(coming soon)",pie_contacto:"Contact",pie_pais:"Dominican Republic",pie_legal:"Privacy policies",pol_fp:"FinanPro policy",pol_otras:"Other apps",derechos:"All rights reserved.",hecho:"Made with ❤️ in the Dominican Republic"
+  },
+  fr: {
+    nav_capturas:"L'app",ap_inicio:"Accueil",ap_clientes:"Clients",ap_prestamos:"Prêts",ap_cobros:"Encaissements",ap_mas:"Plus",ap_resumen:"Résumé général",ap_cobrado:"Encaissé aujourd'hui",ap_salientes:"Échéances et encaissements",ap_actividad:"Activité du jour",ap_cobroshoy:"Encaissements d'aujourd'hui",ap_acciones:"Actions rapides",ap_recordatorios:"Rappels",ap_agregar:"Ajouter",ap_norec:"Aucun rappel en attente",ap_cobrar:"Encaisser",ap_buscar:"Rechercher par nom, téléphone, pièce d'identité…",ap_cobradoshoy:"5 sur 18 encaissés aujourd'hui",ap_13pend:"13 en attente",ap_recibo:"REÇU DE PAIEMENT",ap_nombre:"Nom :",ap_doc:"Pièce d'identité : 00*******45",ap_desde:"Prêt n° 128 depuis : 3 novembre 2026",ap_tipo:"Paiement de l'échéance 4",ap_saldo:"Solde restant :",ap_cuotas:"Échéances payées :",ap_estado:"Statut :",ap_aldia:"À jour ✓",ap_fecha:"Date du paiement :",ap_fechav:"24 novembre 2026",ap_medio:"Moyen de paiement :",ap_efectivo:"Espèces",ap_num:"Reçu n° 7F3A2C91",ap_gracias:"Merci pour votre paiement !",ap_compartir:"PARTAGER LE REÇU",ap_detalle:"Détail du prêt",ap_progreso:"Progression du prêt",ap_atr2:"En retard de 2 jours",ap_6de13:"6 sur 13 échéances payées",ap_k1:"Capital",ap_k2:"Total à payer",ap_k3:"Solde",ap_d1:"Échéance hebdomadaire",ap_d2:"Intérêt",ap_d3:"Échéances restantes",ap_d4:"Prochaine échéance",ap_d5:"Capital payé",ap_d6:"Intérêts payés",ap_d7:"Total payé",cap_eti:"Voici FinanPro",cap_t:"Élégante, claire et facile à utiliser sur le terrain",cap_s:"Écrans de l'app avec des données d'exemple.",cap1_t:"Encaissements du jour",cap1_s:"Qui doit aujourd'hui, qui est en retard et qui a déjà payé",cap2_t:"Reçu immédiat",cap2_s:"Imprimez-le ou envoyez-le par WhatsApp",cap3_t:"Chaque prêt en détail",cap3_s:"Progression, solde, capital et intérêts payés",
+    nav_apps:"Apps",nav_funciones:"Fonctions",nav_planes:"Forfaits",nav_preguntas:"Questions",nav_contacto:"Contact",nav_descargar:"Télécharger",
+    hero_pastilla:"Fait en République dominicaine · Disponible sur Google Play",hero_t1:"Vos prêts et encaissements,",hero_t2:"en ordre et dans votre poche.",
+    hero_sub:"FinanPro est l'app des prêteurs qui encaissent sur le terrain : clients, prêts, échéances, pénalités et reçus au même endroit. Elle fonctionne avec ou sans internet et grandit avec vous quand vous ajoutez des encaisseurs.",
+    btn_play:"Disponible sur Google Play",btn_whatsapp:"Écrire sur WhatsApp",dato1_t:"Sans internet",dato1_s:"encaissez, tout s'envoie seul",dato2_t:"4 langues",dato3_t:"Jusqu'à 5",dato3_s:"encaisseurs avec le Forfait Pro",
+    tel_saludo:"Bonjour",tel_cobrado:"● Encaissé aujourd'hui",tel_capital:"Capital prêté",tel_porcobrar:"À encaisser",tel_pendientes:"13 encaissements prévus aujourd'hui",tel_acc1:"Nouveau client",tel_acc2:"Nouveau prêt",tel_acc3:"Ajouter dépense",tel_c1:"Échéance RD$1,000 · Hebdomadaire",tel_c2:"Échéance RD$300 · Solde RD$2,970",tel_c3:"Échéance RD$2,000 · Aujourd'hui",tel_aldia:"À jour",tel_atrasado:"En retard",tel_hoy:"Aujourd'hui",
+    flot1:"Reçu envoyé par WhatsApp",flot2:"Enregistré hors ligne ✓",
+    f1_t:"Avec ou sans internet",f1_s:"Rien ne se perd sur le terrain",f2_t:"Reçus immédiats",f2_s:"Bluetooth, PDF ou WhatsApp",f3_t:"Équipe avec autorisations",f3_s:"Chaque encaisseur voit le sien",f4_t:"Argent protégé",f4_s:"Soldes vérifiés sur le serveur",
+    apps_eti:"Nos apps",apps_t:"Une famille d'apps pour les entreprises qui encaissent",apps_s:"Chaque app résout un besoin précis. Toutes sont simples, fonctionnent sans internet et nous vous répondons directement sur WhatsApp.",
+    disponible:"● Disponible",pronto:"● Bientôt",fp_lema:"Prêts et encaissements",fp_desc:"Notre app principale. Pour les prêteurs qui gèrent un portefeuille et encaissent chaque jour, semaine, quinzaine ou mois.",
+    fp_1:"Échéances, intérêts seuls, pénalités automatiques et renouvellements",fp_2:"Reçus numérotés, copies et contrats signés sur le téléphone",fp_3:"Encaisseurs avec tournées, objectifs et clôture du jour",fp_4:"Rapports, santé financière et audit",
+    np_lema:"Ventes, crédit et stock",np_desc:"Pour épiceries, boutiques, quincailleries, cafés et tout commerce.",np_1:"Caisse rapide",np_2:"Crédit client, réservations et commandes",np_3:"Dépenses et clôture du jour",btn_ver_play:"Voir sur Google Play",
+    cb_lema:"Clients et encaissements",cb_desc:"Simple et élégant pour tout commerce : ventes, services, crédit, réservations et prêts, sans stock.",cb_1:"Versements partiels, avances et retards",cb_2:"Reçus et imprimante Bluetooth",cb_3:"Fonctionne sans internet",btn_avisar:"Prévenez-moi à la sortie",
+    fun_eti:"FinanPro en détail",fun_t:"Tout pour prêter et encaisser en confiance",fun_s:"Pensé pour le vrai travail de terrain : rapide, clair et sans erreur sur l'argent.",
+    fn1_t:"Encaissement sûr",fn1_s:"Voyez les échéances payées et la pénalité avant de confirmer. Alerte si le client a déjà payé aujourd'hui.",fn2_t:"Reçus et contrats",fn2_s:"Reçu numéroté avec mention COPIE. Contrat signé sur le téléphone.",fn3_t:"Pénalités automatiques",fn3_s:"Jours de grâce, fériés et dimanches libres. La pénalité augmente seule tant qu'il y a du retard.",fn4_t:"Renouvellements",fn4_s:"Renouvelez avec un détail clair : solde précédent, pénalité et argent remis.",fn5_t:"Tournées et GPS",fn5_s:"Position du client et de l'encaissement. Ouvrez Google Maps ou Waze d'un toucher.",fn6_t:"Rapports et santé",fn6_s:"Bénéfices, ancienneté du portefeuille, retour sur investissement et santé des données.",fn7_t:"WhatsApp",fn7_s:"Rappels, lettres de solde et envois groupés avec modèles.",fn8_t:"4 langues",fn8_s:"Espagnol, portugais, anglais et français. Le contrat est rédigé dans la langue de votre pays.",
+    pa_eti:"Commencez aujourd'hui",pa_t:"En 3 étapes, vous encaissez",pa1_t:"Téléchargez et inscrivez-vous",pa1_s:"Installez FinanPro depuis Google Play et créez votre compte avec votre pays, nom et e-mail.",pa2_t:"Ajoutez vos clients",pa2_s:"Un par un ou depuis Excel en quelques minutes. Créez leurs prêts, l'app calcule les échéances.",pa3_t:"Encaissez et partagez les reçus",pa3_s:"Encaissez d'un toucher, imprimez ou envoyez le reçu, et voyez votre journée équilibrée.",
+    pl_eti:"Forfaits FinanPro",pl_t:"Des prix clairs qui grandissent avec vous",pl_s:"Payez dans l'app via Google Play. Annulez quand vous voulez.",p1_t:"Débutant",p1_s:"Pour bien démarrer",p1_u:"paiement unique",p1_1:"Moins de 50 clients",p1_2:"Toutes les fonctions d'encaissement",p1_3:"Le tarif évolue avec vos clients",p_btn:"Commencer",
+    p2_t:"Basique",p2_s:"Pour vous seul",mes:"/mois",p2_1:"Clients et prêts illimités",p2_2:"Encaissements, reçus et contrats",p2_3:"Rapports et dépenses",p2_4:"Fonctionne sans internet",p2_5:"Sauvegarde dans le cloud",
+    p3_pop:"LE PLUS POPULAIRE",p3_s:"Avec une équipe d'encaisseurs",p3_1:"Tout le Basique",p3_2:"Jusqu'à 5 encaisseurs",p3_3:"Rôles, autorisations et tournées",p3_4:"Arrêté et clôture de caisse",p3_5:"Photos et logo dans le cloud",p3_6:"Audit complet",p3_btn:"Choisir Pro",pl_nota:"Prix en dollars américains. Des forfaits trimestriels, semestriels et annuels avec remise sont aussi disponibles dans l'app.",
+    sg_eti:"SÉCURITÉ",sg_t:"Votre argent, protégé à chaque encaissement",sg_s:"FinanPro vérifie chaque encaissement sur le serveur. Ainsi, même si deux encaisseurs encaissent le même prêt ou si internet coupe, les soldes concordent toujours.",sg1_t:"Code PIN et autorisations",sg1_s:"Chaque employé ne fait que ce que vous autorisez.",sg2_t:"Soldes protégés",sg2_s:"Personne ne modifie un solde ou un paiement sans laisser de trace.",sg3_t:"Sauvegarde cloud",sg3_s:"Si vous perdez votre téléphone, vos données restent là.",
+    fq_eti:"Questions fréquentes",fq_t:"Ce qu'on nous demande le plus",q1:"Ça fonctionne sans internet ?",a1:"Oui. Vous pouvez encaisser, créer des clients et des prêts sans réseau. Tout est enregistré sur le téléphone et envoyé tout seul au retour d'internet.",q2:"Puis-je avoir des encaisseurs ?",a2:"Oui, avec le Forfait Pro vous pouvez avoir jusqu'à 5 encaisseurs, chacun avec sa tournée, ses autorisations et sa clôture du jour.",q3:"Puis-je imprimer des reçus ?",a3:"Oui. FinanPro imprime directement sur les imprimantes thermiques Bluetooth et crée aussi le reçu en PDF ou image pour WhatsApp.",q4:"Puis-je importer mes clients d'une autre app ?",a4:"Oui. Vous pouvez importer vos clients et prêts depuis un fichier Excel ou CSV en quelques minutes.",q5:"Dans quels pays ça fonctionne ?",a5:"Dans tous les pays. L'app s'adapte à votre devise et à votre pièce d'identité, existe en 4 langues et le contrat est rédigé dans la langue de votre pays.",
+    ct_t:"Prêt à mettre de l'ordre dans votre activité ?",ct_s:"Écrivez-nous sur WhatsApp : nous vous aidons à démarrer et répondons vite, sans intermédiaires.",btn_correo:"Envoyer un e-mail",
+    pie_desc:"Nous créons des logiciels de gestion pour les prêteurs et les petites entreprises d'Amérique latine et des Caraïbes.",pie_apps:"Apps",pronto_corto:"(bientôt)",pie_contacto:"Contact",pie_pais:"République dominicaine",pie_legal:"Politiques de confidentialité",pol_fp:"Politique de FinanPro",pol_otras:"Autres apps",derechos:"Tous droits réservés.",hecho:"Fait avec ❤️ en République dominicaine"
+  }
+};
+// Guardar el español original
+const ES = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { if (!(el.dataset.i18n in ES)) ES[el.dataset.i18n] = el.textContent; });
+
+function ponerIdioma(c){
+  const dic = c === 'es' ? ES : (T[c] || ES);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const t = dic[el.dataset.i18n] ?? ES[el.dataset.i18n];
+    if (t != null) el.textContent = t;
+  });
+  document.documentElement.lang = c;
+  document.getElementById('idioma').value = c;
+  try { localStorage.setItem('fp_idioma', c); } catch(e) {}
+}
+document.getElementById('idioma').addEventListener('change', e => ponerIdioma(e.target.value));
+(function(){
+  let c = null;
+  try { c = localStorage.getItem('fp_idioma'); } catch(e) {}
+  if (!c) { const n = (navigator.language || 'es').slice(0,2).toLowerCase(); c = ['es','pt','en','fr'].includes(n) ? n : 'es'; }
+  if (c !== 'es') ponerIdioma(c);
+})();
+
+// Animación al bajar
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+document.getElementById('anio').textContent = new Date().getFullYear();
+// Cerrar menú del celular al tocar un enlace
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('abierto')));
+</script>
+</body>
+</html>
