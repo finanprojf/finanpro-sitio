@@ -284,6 +284,28 @@
   .aparece{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
   .aparece.visto{opacity:1;transform:none}
 
+  .reg-fondo{position:fixed;inset:0;background:rgba(13,27,62,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+  .reg-fondo.abierto{display:flex}
+  .reg-caja{background:#fff;border-radius:24px;max-width:460px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:28px;box-shadow:0 30px 80px rgba(13,27,62,.35);position:relative}
+  .reg-caja h3{font-size:22px;margin:0 0 4px}
+  .reg-caja .reg-sub{color:var(--gris);font-size:14px;margin:0 0 18px}
+  .reg-cerrar{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--fondo);font-size:20px;cursor:pointer;color:var(--gris)}
+  .reg-campo{display:block;margin-bottom:12px}
+  .reg-campo span{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+  .reg-campo input,.reg-campo select{width:100%;box-sizing:border-box;border:1.5px solid var(--linea);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;background:#fff;color:var(--texto)}
+  .reg-campo input:focus,.reg-campo select:focus{outline:none;border-color:var(--azul)}
+  .reg-acepto{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--gris);margin:6px 0 14px}
+  .reg-acepto a{color:var(--azul);font-weight:700}
+  .reg-error{display:none;background:#FFF1F2;color:#BE123C;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+  .reg-trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .reg-listo{text-align:center}
+  .reg-listo .reg-ok{width:64px;height:64px;border-radius:50%;background:#ECFDF5;display:grid;place-items:center;margin:4px auto 12px;font-size:32px}
+  .reg-pasos{text-align:left;background:var(--fondo);border-radius:16px;padding:14px 16px;margin:16px 0;font-size:14px}
+  .reg-pasos li{margin:6px 0}
+  .reg-qr{display:none;margin:14px auto 4px;width:170px}
+  .reg-qr svg{width:170px;height:170px}
+  .reg-qr-txt{display:none;font-size:12.5px;color:var(--gris)}
+  @media (hover:hover) and (pointer:fine){ .reg-qr,.reg-qr-txt{display:block} }
   @media (min-width:981px){ #roles .funciones{grid-template-columns:repeat(3,1fr)} }
   @media (max-width:980px){
     .hero-grid,.seg{grid-template-columns:1fr}
@@ -337,7 +359,7 @@
       <select class="idioma" id="idioma" aria-label="Idioma">
         <option value="es">ES</option><option value="pt">PT</option><option value="en">EN</option><option value="fr">FR</option>
       </select>
-      <a class="btn btn-azul" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" data-i18n="nav_descargar">Descargar</a>
+      <a class="btn btn-azul" href="#registro" onclick="abrirRegistro();return false" data-i18n="nav_crear">Crear cuenta</a>
       <button class="burger" aria-label="Menú" onclick="document.getElementById('menu').classList.toggle('abierto')">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D1B3E" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -353,7 +375,8 @@
       <h1><span data-i18n="hero_t1">Tus préstamos y cobros,</span> <span class="g" data-i18n="hero_t2">en orden y en tu bolsillo.</span></h1>
       <p class="sub" data-i18n="hero_sub">FinanPro es la app para prestamistas que cobran en la calle: clientes, préstamos, cuotas, mora y recibos en un solo lugar. Funciona con o sin internet y crece contigo cuando sumas cobradores.</p>
       <div class="hero-botones">
-        <a class="btn btn-azul" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener">
+        <a class="btn btn-azul" href="#registro" onclick="abrirRegistro();return false"><span data-i18n="btn_crear">Crear mi cuenta gratis</span></a>
+        <a class="btn btn-borde" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4 2.8v18.4c0 .6.6 1 1.2.7l15.4-8.6c.6-.3.6-1.2 0-1.5L5.2 3.1C4.6 2.8 4 3.2 4 3.8z"/></svg>
           <span data-i18n="btn_play">Descargar en Google Play</span>
         </a>
@@ -598,7 +621,7 @@
       <h2 data-i18n="pa_t">En 3 pasos ya estás cobrando</h2>
     </div>
     <div class="pasos">
-      <div class="paso aparece"><h4 data-i18n="pa1_t">Descarga y regístrate</h4><p data-i18n="pa1_s">Baja FinanPro de Google Play y crea tu cuenta con tu país, nombre y correo.</p></div>
+      <div class="paso aparece"><h4 data-i18n="pa1_t">Crea tu cuenta</h4><p data-i18n="pa1_s">Regístrate aquí mismo o en la app con tu país, nombre y correo. Luego baja FinanPro de Google Play y entra.</p></div>
       <div class="paso aparece"><h4 data-i18n="pa2_t">Agrega tus clientes</h4><p data-i18n="pa2_s">Uno por uno o tráelos de Excel en minutos. Crea sus préstamos y la app arma las cuotas.</p></div>
       <div class="paso aparece"><h4 data-i18n="pa3_t">Cobra y comparte recibos</h4><p data-i18n="pa3_s">Cobra con un toque, imprime o envía el recibo, y mira tu día cuadrado al cerrar.</p></div>
     </div>
@@ -623,7 +646,7 @@
           <li data-i18n="p1_2">Todas las funciones de cobro</li>
           <li data-i18n="p1_3">La tarifa crece con tus clientes</li>
         </ul>
-        <a class="btn btn-claro" style="border:1.5px solid #E6EAF2" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" data-i18n="p_btn">Empezar</a>
+        <a class="btn btn-claro" style="border:1.5px solid #E6EAF2" href="#registro" onclick="abrirRegistro();return false" data-i18n="p_btn">Empezar</a>
       </div>
       <div class="plan aparece">
         <h3 data-i18n="p2_t">Básico</h3>
@@ -636,7 +659,7 @@
           <li data-i18n="p2_4">Funciona sin internet</li>
           <li data-i18n="p2_5">Respaldo en la nube</li>
         </ul>
-        <a class="btn btn-claro" style="border:1.5px solid #E6EAF2" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" data-i18n="p_btn">Empezar</a>
+        <a class="btn btn-claro" style="border:1.5px solid #E6EAF2" href="#registro" onclick="abrirRegistro();return false" data-i18n="p_btn">Empezar</a>
       </div>
       <div class="plan top aparece">
         <span class="pop" data-i18n="p3_pop">MÁS POPULAR</span>
@@ -651,7 +674,7 @@
           <li data-i18n="p3_5">Fotos y logo en la nube</li>
           <li data-i18n="p3_6">Auditoría completa</li>
         </ul>
-        <a class="btn btn-azul" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" data-i18n="p3_btn">Elegir Pro</a>
+        <a class="btn btn-azul" href="#registro" onclick="abrirRegistro();return false" data-i18n="p3_btn">Elegir Pro</a>
       </div>
     </div>
     <p class="nota-planes" data-i18n="pl_nota">Precios en dólares estadounidenses. También hay planes trimestrales, semestrales y anuales con descuento dentro de la app.</p>
@@ -757,10 +780,48 @@
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
 </a>
 
+<!-- ── Registro desde la pagina ── -->
+<div class="reg-fondo" id="registro" role="dialog" aria-modal="true" aria-labelledby="reg-titulo">
+  <div class="reg-caja">
+    <button class="reg-cerrar" type="button" aria-label="Cerrar" onclick="cerrarRegistro()">×</button>
+    <form id="reg-form" novalidate>
+      <h3 id="reg-titulo" data-i18n="rg_t">Crea tu cuenta gratis</h3>
+      <p class="reg-sub" data-i18n="rg_s">7 días de prueba gratis con todo abierto. No pedimos tarjeta.</p>
+      <div class="reg-error" id="reg-error"></div>
+      <label class="reg-campo"><span data-i18n="rg_nombre">Nombre completo</span><input id="reg-nombre" autocomplete="name" maxlength="80" required></label>
+      <label class="reg-campo"><span data-i18n="rg_correo">Correo electrónico</span><input id="reg-correo" type="email" autocomplete="email" maxlength="120" required></label>
+      <label class="reg-campo"><span data-i18n="rg_tel">Teléfono</span><input id="reg-tel" type="tel" autocomplete="tel" maxlength="25" required></label>
+      <label class="reg-campo"><span data-i18n="rg_pais">País</span><select id="reg-pais"><option value="República Dominicana" data-codigo="1">🇩🇴 República Dominicana</option><option value="Puerto Rico" data-codigo="1">🇵🇷 Puerto Rico</option><option value="México" data-codigo="52">🇲🇽 México</option><option value="Colombia" data-codigo="57">🇨🇴 Colombia</option><option value="Venezuela" data-codigo="58">🇻🇪 Venezuela</option><option value="Guatemala" data-codigo="502">🇬🇹 Guatemala</option><option value="Honduras" data-codigo="504">🇭🇳 Honduras</option><option value="El Salvador" data-codigo="503">🇸🇻 El Salvador</option><option value="Nicaragua" data-codigo="505">🇳🇮 Nicaragua</option><option value="Costa Rica" data-codigo="506">🇨🇷 Costa Rica</option><option value="Panamá" data-codigo="507">🇵🇦 Panamá</option><option value="Cuba" data-codigo="53">🇨🇺 Cuba</option><option value="Haiti" data-codigo="509">🇭🇹 Haiti</option><option value="Jamaica" data-codigo="1">🇯🇲 Jamaica</option><option value="Ecuador" data-codigo="593">🇪🇨 Ecuador</option><option value="Perú" data-codigo="51">🇵🇪 Perú</option><option value="Bolivia" data-codigo="591">🇧🇴 Bolivia</option><option value="Paraguay" data-codigo="595">🇵🇾 Paraguay</option><option value="Uruguay" data-codigo="598">🇺🇾 Uruguay</option><option value="Argentina" data-codigo="54">🇦🇷 Argentina</option><option value="Chile" data-codigo="56">🇨🇱 Chile</option><option value="Brasil" data-codigo="55">🇧🇷 Brasil</option><option value="Estados Unidos" data-codigo="1">🇺🇸 Estados Unidos</option><option value="España" data-codigo="34">🇪🇸 España</option><option value="Otro" data-codigo="">🌍 Otro</option></select></label>
+      <label class="reg-campo"><span data-i18n="rg_clave">Contraseña (mínimo 6)</span><input id="reg-clave" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label class="reg-trampa" aria-hidden="true">Web<input id="reg-web" tabindex="-1" autocomplete="off"></label>
+      <label class="reg-acepto"><input type="checkbox" id="reg-acepto"><span><span data-i18n="rg_acepto1">Acepto la </span><a href="https://www.freeprivacypolicy.com/live/d09fdf2f-abaa-4d76-a8c4-2c58272081fe" target="_blank" rel="noopener" data-i18n="rg_acepto2">política de privacidad</a></span></label>
+      <button class="btn btn-azul" id="reg-btn" type="submit" style="width:100%;justify-content:center"><span data-i18n="rg_btn">Crear mi cuenta</span></button>
+      <p style="text-align:center;font-size:13px;color:var(--gris);margin:12px 0 0"><a href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" style="color:var(--azul);font-weight:700" data-i18n="rg_ya">¿Ya tienes cuenta? Descarga la app y entra.</a></p>
+    </form>
+    <div class="reg-listo" id="reg-listo" hidden>
+      <div class="reg-ok">✅</div>
+      <h3 data-i18n="ok_t">¡Tu cuenta está lista!</h3>
+      <p class="reg-sub" data-i18n="ok_s">Ahora descarga FinanPro para tener la experiencia completa.</p>
+      <ol class="reg-pasos">
+        <li data-i18n="ok_p1">Descarga FinanPro de Google Play.</li>
+        <li data-i18n="ok_p2">Abre la app y toca Iniciar sesión.</li>
+        <li data-i18n="ok_p3">Usa el mismo correo y contraseña que acabas de crear.</li>
+      </ol>
+      <a class="btn btn-azul" href="https://play.google.com/store/apps/details?id=com.finanpro.app" target="_blank" rel="noopener" style="width:100%;justify-content:center;box-sizing:border-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4 2.8v18.4c0 .6.6 1 1.2.7l15.4-8.6c.6-.3.6-1.2 0-1.5L5.2 3.1C4.6 2.8 4 3.2 4 3.8z"/></svg>
+        <span data-i18n="btn_play">Descargar en Google Play</span>
+      </a>
+      <div class="reg-qr" id="reg-qr"></div>
+      <p class="reg-qr-txt" data-i18n="ok_qr">¿Estás en la computadora? Escanéalo con tu celular.</p>
+    </div>
+  </div>
+</div>
+
 <script>
 // ── Traducciones (el español está en el HTML) ──
 const T = {
   pt: {
+    nav_crear:"Criar conta",btn_crear:"Criar minha conta grátis",rg_t:"Crie sua conta grátis",rg_s:"7 dias de teste grátis com tudo liberado. Não pedimos cartão.",rg_nombre:"Nome completo",rg_correo:"E-mail",rg_tel:"Telefone",rg_pais:"País",rg_clave:"Senha (mínimo 6)",rg_acepto1:"Aceito a ",rg_acepto2:"política de privacidade",rg_btn:"Criar minha conta",rg_ya:"Já tem conta? Baixe o app e entre.",ok_t:"Sua conta está pronta!",ok_s:"Agora baixe o FinanPro para ter a experiência completa.",ok_p1:"Baixe o FinanPro no Google Play.",ok_p2:"Abra o app e toque em Entrar.",ok_p3:"Use o mesmo e-mail e senha que você acabou de criar.",ok_qr:"No computador? Escaneie com o celular.",
     rl_eti:"Equipe, funções e permissões",rl_t:"Cada um no seu lugar",rl_s:"Dê a cada funcionário seu próprio usuário e uma função pronta para usar. Cada um só vê e faz o que você permite.",rl1_t:"Administrador",rl1_s:"Acesso completo, como o dono.",rl2_t:"Supervisor",rl2_s:"Coordena cobradores, revisa rotas e relatórios da equipe.",rl3_t:"Cobrador",rl3_s:"Visita e cobra a sua rota. Vê só o que é seu.",rl4_t:"Caixa",rl4_s:"Recebe pagamentos no escritório e cuida do caixa.",rl5_t:"Secretária",rl5_s:"Atende no escritório e cadastra clientes e pedidos.",rl6_t:"Analista de crédito",rl6_s:"Avalia os pedidos antes de emprestar.",rl7_t:"Contabilidade",rl7_s:"Relatórios, caixa, despesas e informações financeiras.",rl8_t:"Auditor",rl8_s:"Revisa tudo, não altera nada.",rl9_t:"Só leitura",rl9_s:"Consulta básica da sua carteira.",rl_nota:"Crie suas próprias funções, ajuste as permissões de cada pessoa e veja quem fez o quê na auditoria. Disponível no Plano Pro.",
     nav_capturas:"O app",ap_inicio:"Início",ap_clientes:"Clientes",ap_prestamos:"Empréstimos",ap_cobros:"Cobranças",ap_mas:"Mais",ap_resumen:"Resumo geral",ap_cobrado:"Recebido hoje",ap_salientes:"Vencimentos e cobranças",ap_actividad:"Atividade do dia",ap_cobroshoy:"Cobranças de hoje",ap_acciones:"Ações rápidas",ap_recordatorios:"Lembretes",ap_agregar:"Adicionar",ap_norec:"Nenhum lembrete pendente",ap_cobrar:"Cobrar",ap_buscar:"Buscar por nome, telefone, documento…",ap_cobradoshoy:"5 de 18 cobrados hoje",ap_13pend:"13 pendentes",ap_recibo:"RECIBO DE PAGAMENTO",ap_nombre:"Nome:",ap_doc:"Documento: 00*******45",ap_desde:"Empréstimo #128 desde: 3 de novembro de 2026",ap_tipo:"Pagamento parcela 4",ap_saldo:"Saldo restante:",ap_cuotas:"Parcelas pagas:",ap_estado:"Situação:",ap_aldia:"Em dia ✓",ap_fecha:"Data do pagamento:",ap_fechav:"24 de novembro de 2026",ap_medio:"Forma de pagamento:",ap_efectivo:"Dinheiro",ap_num:"Recibo Nº 7F3A2C91",ap_gracias:"Obrigado pelo seu pagamento!",ap_compartir:"COMPARTILHAR RECIBO",ap_detalle:"Detalhes do empréstimo",ap_progreso:"Progresso do empréstimo",ap_atr2:"Atrasado 2 dias",ap_6de13:"6 de 13 parcelas pagas",ap_k1:"Capital",ap_k2:"Total a pagar",ap_k3:"Saldo",ap_d1:"Parcela Semanal",ap_d2:"Juros",ap_d3:"Parcelas restantes",ap_d4:"Próxima parcela",ap_d5:"Capital pago",ap_d6:"Juros pagos",ap_d7:"Total pago",cap_eti:"Assim é o FinanPro",cap_t:"Elegante, claro e fácil de usar na rua",cap_s:"Telas do app com dados de exemplo.",cap1_t:"Cobranças do dia",cap1_s:"Quem deve hoje, quem está atrasado e quem já pagou",cap2_t:"Recibo na hora",cap2_s:"Imprima ou envie pelo WhatsApp",cap3_t:"Cada empréstimo em detalhe",cap3_s:"Progresso, saldo, capital e juros pagos",
     nav_apps:"Apps",nav_funciones:"Recursos",nav_planes:"Planos",nav_preguntas:"Perguntas",nav_contacto:"Contato",nav_descargar:"Baixar",
@@ -777,7 +838,7 @@ const T = {
     cb_lema:"Clientes e cobranças",cb_desc:"Simples e elegante para qualquer negócio: vendas, serviços, fiado, reservas e empréstimos, sem estoque.",cb_1:"Abonos, adiantamentos e atrasos",cb_2:"Recibos e impressora Bluetooth",cb_3:"Funciona sem internet",btn_avisar:"Me avise quando sair",
     fun_eti:"FinanPro por dentro",fun_t:"Tudo o que você precisa para emprestar e cobrar com confiança",fun_s:"Pensado para o trabalho real na rua: rápido, claro e sem erros no dinheiro.",
     fn1_t:"Cobrança segura",fn1_s:"Veja quais parcelas são pagas e a multa antes de confirmar. Avisa se o cliente já pagou hoje.",fn2_t:"Recibos e contratos",fn2_s:"Recibo com número e marca de CÓPIA. Contrato assinado no celular.",fn3_t:"Multa automática",fn3_s:"Dias de carência, feriados e domingos livres. A multa cresce sozinha enquanto houver atraso.",fn4_t:"Renovações",fn4_s:"Renove com detalhe claro: saldo anterior, multa e dinheiro entregue.",fn5_t:"Rotas e GPS",fn5_s:"Localização do cliente e da cobrança. Abre Google Maps ou Waze com um toque.",fn6_t:"Relatórios e saúde",fn6_s:"Lucros, carteira por antiguidade, retorno do investimento e saúde dos dados.",fn7_t:"WhatsApp",fn7_s:"Lembretes, cartas de saldo e envio em massa com modelos.",fn8_t:"4 idiomas",fn8_s:"Espanhol, português, inglês e francês. O contrato sai no idioma do seu país.",
-    pa_eti:"Comece hoje",pa_t:"Em 3 passos você já está cobrando",pa1_t:"Baixe e cadastre-se",pa1_s:"Baixe o FinanPro no Google Play e crie sua conta com país, nome e e-mail.",pa2_t:"Adicione seus clientes",pa2_s:"Um por um ou traga do Excel em minutos. Crie os empréstimos e o app monta as parcelas.",pa3_t:"Cobre e compartilhe recibos",pa3_s:"Cobre com um toque, imprima ou envie o recibo e veja seu dia fechado.",
+    pa_eti:"Comece hoje",pa_t:"Em 3 passos você já está cobrando",pa1_t:"Crie sua conta",pa1_s:"Cadastre-se aqui mesmo ou no app com país, nome e e-mail. Depois baixe o FinanPro no Google Play e entre.",pa2_t:"Adicione seus clientes",pa2_s:"Um por um ou traga do Excel em minutos. Crie os empréstimos e o app monta as parcelas.",pa3_t:"Cobre e compartilhe recibos",pa3_s:"Cobre com um toque, imprima ou envie o recibo e veja seu dia fechado.",
     pl_eti:"Planos do FinanPro",pl_t:"Preços claros que crescem com você",pl_s:"Pague pelo app com o Google Play. Cancele quando quiser.",p1_t:"Iniciante",p1_s:"Para quem está começando",p1_u:"pagamento único",p1_1:"Menos de 50 clientes",p1_2:"Todas as funções de cobrança",p1_3:"A tarifa cresce com seus clientes",p_btn:"Começar",
     p2_t:"Básico",p2_s:"Só para você",mes:"/mês",p2_1:"Clientes e empréstimos ilimitados",p2_2:"Cobranças, recibos e contratos",p2_3:"Relatórios e despesas",p2_4:"Funciona sem internet",p2_5:"Backup na nuvem",
     p3_pop:"MAIS POPULAR",p3_s:"Com equipe de cobradores",p3_1:"Tudo do Básico",p3_2:"Até 5 cobradores",p3_3:"Funções, permissões e rotas",p3_4:"Fechamento de caixa",p3_5:"Fotos e logo na nuvem",p3_6:"Auditoria completa",p3_btn:"Escolher Pro",pl_nota:"Preços em dólares americanos. Também há planos trimestrais, semestrais e anuais com desconto dentro do app.",
@@ -787,6 +848,7 @@ const T = {
     pie_desc:"Criamos software de gestão para quem empresta e para pequenos negócios da América Latina e do Caribe.",pie_apps:"Apps",pronto_corto:"(em breve)",pie_contacto:"Contato",pie_pais:"República Dominicana",pie_legal:"Políticas de privacidade",pol_fp:"Política do FinanPro",pol_otras:"Outros apps",derechos:"Todos os direitos reservados.",hecho:"Feito com ❤️ na República Dominicana"
   },
   en: {
+    nav_crear:"Sign up",btn_crear:"Create my free account",rg_t:"Create your free account",rg_s:"7-day free trial with everything unlocked. No card needed.",rg_nombre:"Full name",rg_correo:"Email",rg_tel:"Phone",rg_pais:"Country",rg_clave:"Password (at least 6)",rg_acepto1:"I accept the ",rg_acepto2:"privacy policy",rg_btn:"Create my account",rg_ya:"Already have an account? Get the app and log in.",ok_t:"Your account is ready!",ok_s:"Now get FinanPro for the full experience.",ok_p1:"Get FinanPro on Google Play.",ok_p2:"Open the app and tap Log in.",ok_p3:"Use the same email and password you just created.",ok_qr:"On a computer? Scan it with your phone.",
     rl_eti:"Team, roles and permissions",rl_t:"Everyone in their place",rl_s:"Give each employee their own user and a ready-made role. Each one only sees and does what you allow.",rl1_t:"Administrator",rl1_s:"Full access, like the owner.",rl2_t:"Supervisor",rl2_s:"Coordinates collectors, reviews their team's routes and reports.",rl3_t:"Collector",rl3_s:"Visits and collects their route. Sees only their own.",rl4_t:"Cashier",rl4_s:"Takes payments at the office and handles the cash.",rl5_t:"Secretary",rl5_s:"Serves walk-ins and registers clients and requests.",rl6_t:"Credit analyst",rl6_s:"Reviews requests before lending.",rl7_t:"Accounting",rl7_s:"Reports, cash, expenses and financial information.",rl8_t:"Auditor",rl8_s:"Reviews everything, changes nothing.",rl9_t:"Read only",rl9_s:"Basic view of their portfolio.",rl_nota:"Create your own roles, adjust each person's permissions and see who did what in the audit log. Available on the Pro Plan.",
     nav_capturas:"The app",ap_inicio:"Home",ap_clientes:"Clients",ap_prestamos:"Loans",ap_cobros:"Collections",ap_mas:"More",ap_resumen:"Overview",ap_cobrado:"Collected today",ap_salientes:"Maturing & collections",ap_actividad:"Today's activity",ap_cobroshoy:"Today's collections",ap_acciones:"Quick actions",ap_recordatorios:"Reminders",ap_agregar:"Add",ap_norec:"No pending reminders",ap_cobrar:"Collect",ap_buscar:"Search by name, phone, ID…",ap_cobradoshoy:"5 of 18 collected today",ap_13pend:"13 pending",ap_recibo:"PAYMENT RECEIPT",ap_nombre:"Name:",ap_doc:"ID number: 00*******45",ap_desde:"Loan #128 since: November 3, 2026",ap_tipo:"Payment for installment 4",ap_saldo:"Remaining balance:",ap_cuotas:"Installments paid:",ap_estado:"Status:",ap_aldia:"Up to date ✓",ap_fecha:"Payment date:",ap_fechav:"November 24, 2026",ap_medio:"Payment method:",ap_efectivo:"Cash",ap_num:"Receipt No. 7F3A2C91",ap_gracias:"Thank you for your payment!",ap_compartir:"SHARE RECEIPT",ap_detalle:"Loan details",ap_progreso:"Loan progress",ap_atr2:"Late 2 days",ap_6de13:"6 of 13 installments paid",ap_k1:"Principal",ap_k2:"Total to pay",ap_k3:"Balance",ap_d1:"Weekly installment",ap_d2:"Interest",ap_d3:"Installments left",ap_d4:"Next installment",ap_d5:"Principal paid",ap_d6:"Interest paid",ap_d7:"Total paid",cap_eti:"This is FinanPro",cap_t:"Elegant, clear and easy to use in the field",cap_s:"App screens with sample data.",cap1_t:"Today's collections",cap1_s:"Who owes today, who is late and who already paid",cap2_t:"Instant receipt",cap2_s:"Print it or send it on WhatsApp",cap3_t:"Every loan in detail",cap3_s:"Progress, balance, principal and interest paid",
     nav_apps:"Apps",nav_funciones:"Features",nav_planes:"Plans",nav_preguntas:"FAQ",nav_contacto:"Contact",nav_descargar:"Download",
@@ -803,7 +865,7 @@ const T = {
     cb_lema:"Clients and collections",cb_desc:"Simple and elegant for any business: sales, services, store credit, layaways and loans, no inventory needed.",cb_1:"Partial, early and late payments",cb_2:"Receipts and Bluetooth printer",cb_3:"Works offline",btn_avisar:"Let me know when it's out",
     fun_eti:"Inside FinanPro",fun_t:"Everything you need to lend and collect with confidence",fun_s:"Built for real work in the field: fast, clear and no mistakes with money.",
     fn1_t:"Safe collection",fn1_s:"See which installments get paid and the late fee before confirming. Alerts you if the client already paid today.",fn2_t:"Receipts and contracts",fn2_s:"Numbered receipts with a COPY mark. Contracts signed on the phone.",fn3_t:"Automatic late fees",fn3_s:"Grace days, holidays and Sundays off. Late fees grow on their own while overdue.",fn4_t:"Renewals",fn4_s:"Renew with a clear breakdown: previous balance, late fee and money handed out.",fn5_t:"Routes and GPS",fn5_s:"Client and payment location. Open Google Maps or Waze with one tap.",fn6_t:"Reports and health",fn6_s:"Profits, portfolio aging, return on investment and data health.",fn7_t:"WhatsApp",fn7_s:"Reminders, balance letters and bulk messages with templates.",fn8_t:"4 languages",fn8_s:"Spanish, Portuguese, English and French. Contracts come out in your country's language.",
-    pa_eti:"Start today",pa_t:"Collecting in 3 steps",pa1_t:"Download and sign up",pa1_s:"Get FinanPro on Google Play and create your account with your country, name and email.",pa2_t:"Add your clients",pa2_s:"One by one or import from Excel in minutes. Create their loans and the app builds the installments.",pa3_t:"Collect and share receipts",pa3_s:"Collect with one tap, print or send the receipt, and see your day balanced at close.",
+    pa_eti:"Start today",pa_t:"Collecting in 3 steps",pa1_t:"Create your account",pa1_s:"Sign up right here or in the app with your country, name and email. Then get FinanPro on Google Play and log in.",pa2_t:"Add your clients",pa2_s:"One by one or import from Excel in minutes. Create their loans and the app builds the installments.",pa3_t:"Collect and share receipts",pa3_s:"Collect with one tap, print or send the receipt, and see your day balanced at close.",
     pl_eti:"FinanPro plans",pl_t:"Clear pricing that grows with you",pl_s:"Pay in the app through Google Play. Cancel anytime.",p1_t:"Starter",p1_s:"For those just starting",p1_u:"one-time",p1_1:"Fewer than 50 clients",p1_2:"All collection features",p1_3:"Price grows with your clients",p_btn:"Get started",
     p2_t:"Basic",p2_s:"Just for you",mes:"/month",p2_1:"Unlimited clients and loans",p2_2:"Collections, receipts and contracts",p2_3:"Reports and expenses",p2_4:"Works offline",p2_5:"Cloud backup",
     p3_pop:"MOST POPULAR",p3_s:"With a team of collectors",p3_1:"Everything in Basic",p3_2:"Up to 5 collectors",p3_3:"Roles, permissions and routes",p3_4:"Daily cash count and close",p3_5:"Photos and logo in the cloud",p3_6:"Full audit log",p3_btn:"Choose Pro",pl_nota:"Prices in US dollars. Quarterly, semi-annual and annual plans with discounts are also available in the app.",
@@ -813,6 +875,7 @@ const T = {
     pie_desc:"We build management software for lenders and small businesses across Latin America and the Caribbean.",pie_apps:"Apps",pronto_corto:"(coming soon)",pie_contacto:"Contact",pie_pais:"Dominican Republic",pie_legal:"Privacy policies",pol_fp:"FinanPro policy",pol_otras:"Other apps",derechos:"All rights reserved.",hecho:"Made with ❤️ in the Dominican Republic"
   },
   fr: {
+    nav_crear:"Créer un compte",btn_crear:"Créer mon compte gratuit",rg_t:"Créez votre compte gratuit",rg_s:"7 jours d'essai gratuit avec tout débloqué. Aucune carte demandée.",rg_nombre:"Nom complet",rg_correo:"E-mail",rg_tel:"Téléphone",rg_pais:"Pays",rg_clave:"Mot de passe (6 minimum)",rg_acepto1:"J'accepte la ",rg_acepto2:"politique de confidentialité",rg_btn:"Créer mon compte",rg_ya:"Déjà un compte ? Installez l'app et connectez-vous.",ok_t:"Votre compte est prêt !",ok_s:"Installez maintenant FinanPro pour l'expérience complète.",ok_p1:"Installez FinanPro depuis Google Play.",ok_p2:"Ouvrez l'app et touchez Se connecter.",ok_p3:"Utilisez le même e-mail et mot de passe que vous venez de créer.",ok_qr:"Sur ordinateur ? Scannez avec votre téléphone.",
     rl_eti:"Équipe, rôles et autorisations",rl_t:"Chacun à sa place",rl_s:"Donnez à chaque employé son propre utilisateur et un rôle prêt à l'emploi. Chacun ne voit et ne fait que ce que vous autorisez.",rl1_t:"Administrateur",rl1_s:"Accès complet, comme le propriétaire.",rl2_t:"Superviseur",rl2_s:"Coordonne les encaisseurs, suit les tournées et les rapports de son équipe.",rl3_t:"Encaisseur",rl3_s:"Visite et encaisse sa tournée. Ne voit que la sienne.",rl4_t:"Caissier",rl4_s:"Reçoit les paiements au bureau et gère la caisse.",rl5_t:"Secrétaire",rl5_s:"Accueille au bureau et enregistre clients et demandes.",rl6_t:"Analyste de crédit",rl6_s:"Évalue les demandes avant de prêter.",rl7_t:"Comptabilité",rl7_s:"Rapports, caisse, dépenses et informations financières.",rl8_t:"Auditeur",rl8_s:"Vérifie tout, ne modifie rien.",rl9_t:"Lecture seule",rl9_s:"Consultation de base de son portefeuille.",rl_nota:"Créez vos propres rôles, ajustez les autorisations de chacun et voyez qui a fait quoi dans l'audit. Disponible avec le Plan Pro.",
     nav_capturas:"L'app",ap_inicio:"Accueil",ap_clientes:"Clients",ap_prestamos:"Prêts",ap_cobros:"Encaissements",ap_mas:"Plus",ap_resumen:"Résumé général",ap_cobrado:"Encaissé aujourd'hui",ap_salientes:"Échéances et encaissements",ap_actividad:"Activité du jour",ap_cobroshoy:"Encaissements d'aujourd'hui",ap_acciones:"Actions rapides",ap_recordatorios:"Rappels",ap_agregar:"Ajouter",ap_norec:"Aucun rappel en attente",ap_cobrar:"Encaisser",ap_buscar:"Rechercher par nom, téléphone, pièce d'identité…",ap_cobradoshoy:"5 sur 18 encaissés aujourd'hui",ap_13pend:"13 en attente",ap_recibo:"REÇU DE PAIEMENT",ap_nombre:"Nom :",ap_doc:"Pièce d'identité : 00*******45",ap_desde:"Prêt n° 128 depuis : 3 novembre 2026",ap_tipo:"Paiement de l'échéance 4",ap_saldo:"Solde restant :",ap_cuotas:"Échéances payées :",ap_estado:"Statut :",ap_aldia:"À jour ✓",ap_fecha:"Date du paiement :",ap_fechav:"24 novembre 2026",ap_medio:"Moyen de paiement :",ap_efectivo:"Espèces",ap_num:"Reçu n° 7F3A2C91",ap_gracias:"Merci pour votre paiement !",ap_compartir:"PARTAGER LE REÇU",ap_detalle:"Détail du prêt",ap_progreso:"Progression du prêt",ap_atr2:"En retard de 2 jours",ap_6de13:"6 sur 13 échéances payées",ap_k1:"Capital",ap_k2:"Total à payer",ap_k3:"Solde",ap_d1:"Échéance hebdomadaire",ap_d2:"Intérêt",ap_d3:"Échéances restantes",ap_d4:"Prochaine échéance",ap_d5:"Capital payé",ap_d6:"Intérêts payés",ap_d7:"Total payé",cap_eti:"Voici FinanPro",cap_t:"Élégante, claire et facile à utiliser sur le terrain",cap_s:"Écrans de l'app avec des données d'exemple.",cap1_t:"Encaissements du jour",cap1_s:"Qui doit aujourd'hui, qui est en retard et qui a déjà payé",cap2_t:"Reçu immédiat",cap2_s:"Imprimez-le ou envoyez-le par WhatsApp",cap3_t:"Chaque prêt en détail",cap3_s:"Progression, solde, capital et intérêts payés",
     nav_apps:"Apps",nav_funciones:"Fonctions",nav_planes:"Forfaits",nav_preguntas:"Questions",nav_contacto:"Contact",nav_descargar:"Télécharger",
@@ -829,7 +892,7 @@ const T = {
     cb_lema:"Clients et encaissements",cb_desc:"Simple et élégant pour tout commerce : ventes, services, crédit, réservations et prêts, sans stock.",cb_1:"Versements partiels, avances et retards",cb_2:"Reçus et imprimante Bluetooth",cb_3:"Fonctionne sans internet",btn_avisar:"Prévenez-moi à la sortie",
     fun_eti:"FinanPro en détail",fun_t:"Tout pour prêter et encaisser en confiance",fun_s:"Pensé pour le vrai travail de terrain : rapide, clair et sans erreur sur l'argent.",
     fn1_t:"Encaissement sûr",fn1_s:"Voyez les échéances payées et la pénalité avant de confirmer. Alerte si le client a déjà payé aujourd'hui.",fn2_t:"Reçus et contrats",fn2_s:"Reçu numéroté avec mention COPIE. Contrat signé sur le téléphone.",fn3_t:"Pénalités automatiques",fn3_s:"Jours de grâce, fériés et dimanches libres. La pénalité augmente seule tant qu'il y a du retard.",fn4_t:"Renouvellements",fn4_s:"Renouvelez avec un détail clair : solde précédent, pénalité et argent remis.",fn5_t:"Tournées et GPS",fn5_s:"Position du client et de l'encaissement. Ouvrez Google Maps ou Waze d'un toucher.",fn6_t:"Rapports et santé",fn6_s:"Bénéfices, ancienneté du portefeuille, retour sur investissement et santé des données.",fn7_t:"WhatsApp",fn7_s:"Rappels, lettres de solde et envois groupés avec modèles.",fn8_t:"4 langues",fn8_s:"Espagnol, portugais, anglais et français. Le contrat est rédigé dans la langue de votre pays.",
-    pa_eti:"Commencez aujourd'hui",pa_t:"En 3 étapes, vous encaissez",pa1_t:"Téléchargez et inscrivez-vous",pa1_s:"Installez FinanPro depuis Google Play et créez votre compte avec votre pays, nom et e-mail.",pa2_t:"Ajoutez vos clients",pa2_s:"Un par un ou depuis Excel en quelques minutes. Créez leurs prêts, l'app calcule les échéances.",pa3_t:"Encaissez et partagez les reçus",pa3_s:"Encaissez d'un toucher, imprimez ou envoyez le reçu, et voyez votre journée équilibrée.",
+    pa_eti:"Commencez aujourd'hui",pa_t:"En 3 étapes, vous encaissez",pa1_t:"Créez votre compte",pa1_s:"Inscrivez-vous ici ou dans l'app avec votre pays, nom et e-mail. Ensuite, installez FinanPro depuis Google Play et connectez-vous.",pa2_t:"Ajoutez vos clients",pa2_s:"Un par un ou depuis Excel en quelques minutes. Créez leurs prêts, l'app calcule les échéances.",pa3_t:"Encaissez et partagez les reçus",pa3_s:"Encaissez d'un toucher, imprimez ou envoyez le reçu, et voyez votre journée équilibrée.",
     pl_eti:"Forfaits FinanPro",pl_t:"Des prix clairs qui grandissent avec vous",pl_s:"Payez dans l'app via Google Play. Annulez quand vous voulez.",p1_t:"Débutant",p1_s:"Pour bien démarrer",p1_u:"paiement unique",p1_1:"Moins de 50 clients",p1_2:"Toutes les fonctions d'encaissement",p1_3:"Le tarif évolue avec vos clients",p_btn:"Commencer",
     p2_t:"Basique",p2_s:"Pour vous seul",mes:"/mois",p2_1:"Clients et prêts illimités",p2_2:"Encaissements, reçus et contrats",p2_3:"Rapports et dépenses",p2_4:"Fonctionne sans internet",p2_5:"Sauvegarde dans le cloud",
     p3_pop:"LE PLUS POPULAIRE",p3_s:"Avec une équipe d'encaisseurs",p3_1:"Tout le Basique",p3_2:"Jusqu'à 5 encaisseurs",p3_3:"Rôles, autorisations et tournées",p3_4:"Arrêté et clôture de caisse",p3_5:"Photos et logo dans le cloud",p3_6:"Audit complet",p3_btn:"Choisir Pro",pl_nota:"Prix en dollars américains. Des forfaits trimestriels, semestriels et annuels avec remise sont aussi disponibles dans l'app.",
@@ -867,6 +930,115 @@ document.querySelectorAll('.aparece').forEach(el => io.observe(el));
 document.getElementById('anio').textContent = new Date().getFullYear();
 // Cerrar menú del celular al tocar un enlace
 document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('abierto')));
+</script>
+<script>
+// Registro desde la pagina: crea la MISMA cuenta que la app
+// (igual que lib/features/auth/register_screen.dart).
+// La llave es la publishable (publica por diseño; la seguridad la dan las politicas RLS).
+const SB_URL = "https://zjuqjjtwatocwyzdffdd.supabase.co";
+const SB_KEY = "sb_publishable_qT0AML87uAc53s-iB4qTbQ_TQ3xB7DC";
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.finanpro.app";
+const MONEDA = {'República Dominicana':'DOP','México':'MXN','Colombia':'COP','Venezuela':'VES','Guatemala':'GTQ','Honduras':'HNL','Nicaragua':'NIO','Costa Rica':'CRC','Cuba':'CUP','Haiti':'HTG','Jamaica':'JMD','Perú':'PEN','Bolivia':'BOB','Paraguay':'PYG','Uruguay':'UYU','Argentina':'ARS','Chile':'CLP','Brasil':'BRL','España':'EUR'};
+const REG_MSG = {
+  es:{campos:'Completa todos los campos.',correo:'El correo electrónico no es válido.',clave:'La contraseña debe tener al menos 6 caracteres.',acepta:'Debes aceptar la política de privacidad.',quisiste:'¿Quisiste decir',existe:'Ese correo ya tiene cuenta. Descarga la app y entra con él, o recupera tu contraseña allí.',debil:'Contraseña muy débil. Usa al menos 6 caracteres combinando letras y números.',red:'Sin conexión. Verifica tu internet e intenta de nuevo.',error:'No se pudo crear la cuenta. Intenta de nuevo en unos momentos o escríbenos por WhatsApp.',espera:'Creando tu cuenta…'},
+  pt:{campos:'Preencha todos os campos.',correo:'O e-mail não é válido.',clave:'A senha precisa ter pelo menos 6 caracteres.',acepta:'Você precisa aceitar a política de privacidade.',quisiste:'Você quis dizer',existe:'Esse e-mail já tem conta. Baixe o app e entre com ele, ou recupere sua senha lá.',debil:'Senha muito fraca. Use pelo menos 6 caracteres com letras e números.',red:'Sem conexão. Verifique sua internet e tente de novo.',error:'Não foi possível criar a conta. Tente de novo em instantes ou fale conosco no WhatsApp.',espera:'Criando sua conta…'},
+  en:{campos:'Please fill in all fields.',correo:'The email address is not valid.',clave:'The password must have at least 6 characters.',acepta:'You must accept the privacy policy.',quisiste:'Did you mean',existe:'That email already has an account. Get the app and log in with it, or reset your password there.',debil:'Password too weak. Use at least 6 characters mixing letters and numbers.',red:'No connection. Check your internet and try again.',error:'We could not create the account. Try again in a moment or message us on WhatsApp.',espera:'Creating your account…'},
+  fr:{campos:'Remplissez tous les champs.',correo:"L'adresse e-mail n'est pas valide.",clave:'Le mot de passe doit contenir au moins 6 caractères.',acepta:'Vous devez accepter la politique de confidentialité.',quisiste:'Vouliez-vous dire',existe:"Cet e-mail a déjà un compte. Installez l'app et connectez-vous, ou récupérez votre mot de passe depuis l'app.",debil:'Mot de passe trop faible. Utilisez au moins 6 caractères avec lettres et chiffres.',red:'Pas de connexion. Vérifiez votre internet et réessayez.',error:"Impossible de créer le compte. Réessayez dans un instant ou écrivez-nous sur WhatsApp.",espera:'Création de votre compte…'}
+};
+const DOMINIOS_MAL = {'gmai.com':'gmail.com','gmial.com':'gmail.com','gmal.com':'gmail.com','gamil.com':'gmail.com','gotmail.com':'hotmail.com','hotmai.com':'hotmail.com','hotmal.com':'hotmail.com','hotnail.com':'hotmail.com','yahooo.com':'yahoo.com','yaho.com':'yahoo.com','outlok.com':'outlook.com','outloo.com':'outlook.com'};
+let regAbiertoEn = 0, sbCargando = null, qrCargando = null;
+// Inserta y, si el servidor no tiene alguna columna, la quita y reintenta
+// (igual que la app hace con dispositivo_hash: nunca se frena un registro por eso).
+async function insertarFlexible(sb, tabla, fila){
+  for (let i = 0; i < 4; i++) {
+    const r = await sb.from(tabla).insert(fila);
+    if (!r.error) return r;
+    const m = (r.error.code === 'PGRST204') && /'([a-z_]+)' column/.exec(r.error.message || '');
+    if (!m || !(m[1] in fila) || m[1] === 'user_id') return r;
+    fila = { ...fila }; delete fila[m[1]];
+  }
+  return { error: new Error('insert ' + tabla) };
+}
+function regTx(k){ const l = document.documentElement.lang; return (REG_MSG[l] || REG_MSG.es)[k]; }
+function cargarScript(src){ return new Promise((ok, mal) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = mal; document.head.appendChild(sc); }); }
+function cargarSupabase(){ return sbCargando ||= cargarScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'); }
+function abrirRegistro(){
+  document.getElementById('registro').classList.add('abierto');
+  document.body.style.overflow = 'hidden';
+  regAbiertoEn = Date.now();
+  cargarSupabase().catch(() => { sbCargando = null; });
+  setTimeout(() => document.getElementById('reg-nombre').focus(), 50);
+}
+function cerrarRegistro(){
+  document.getElementById('registro').classList.remove('abierto');
+  document.body.style.overflow = '';
+}
+document.getElementById('registro').addEventListener('click', e => { if (e.target.id === 'registro') cerrarRegistro(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarRegistro(); });
+if (location.hash === '#registro') abrirRegistro();
+function regError(m){ const el = document.getElementById('reg-error'); el.textContent = m; el.style.display = m ? 'block' : 'none'; if (m) el.scrollIntoView({block:'nearest'}); }
+function mostrarListo(){
+  document.getElementById('reg-form').hidden = true;
+  document.getElementById('reg-listo').hidden = false;
+  (qrCargando ||= cargarScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js')).then(() => {
+    const q = qrcode(0, 'M'); q.addData(PLAY_URL); q.make();
+    document.getElementById('reg-qr').innerHTML = q.createSvgTag({cellSize:4, margin:2, scalable:true});
+  }).catch(() => {});
+}
+document.getElementById('reg-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  regError('');
+  const nombre = document.getElementById('reg-nombre').value.trim();
+  const correo = document.getElementById('reg-correo').value.trim();
+  const tel = document.getElementById('reg-tel').value.trim();
+  const clave = document.getElementById('reg-clave').value;
+  const selPais = document.getElementById('reg-pais');
+  const pais = selPais.value;
+  // Trampa para robots: campo oculto lleno o enviado en menos de 3 segundos
+  if (document.getElementById('reg-web').value || Date.now() - regAbiertoEn < 3000) { mostrarListo(); return; }
+  if (!nombre || !correo || !tel || !clave) return regError(regTx('campos'));
+  if (!/^[a-zA-Z0-9.!#$%&*+\/=?^_`{|}~-]+@[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test(correo)) return regError(regTx('correo'));
+  const dom = correo.split('@').pop().toLowerCase();
+  if (DOMINIOS_MAL[dom] && !confirm(regTx('quisiste') + ' "' + correo.split('@')[0] + '@' + DOMINIOS_MAL[dom] + '"?\n\nOK = ' + correo)) return;
+  if (clave.length < 6) return regError(regTx('clave'));
+  if (!document.getElementById('reg-acepto').checked) return regError(regTx('acepta'));
+  const btn = document.getElementById('reg-btn'); const txtBtn = btn.innerHTML;
+  btn.disabled = true; btn.textContent = regTx('espera');
+  try {
+    await cargarSupabase();
+    const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { data, error } = await sb.auth.signUp({ email: correo, password: clave, options: { data: { nombre, telefono: tel, pais } } });
+    if (error) throw error;
+    // Si el correo ya existia, Supabase devuelve un usuario sin identidades
+    if (!data.user || (data.user.identities && data.user.identities.length === 0)) throw new Error('user already registered');
+    const userId = data.user.id;
+    const email = correo.toLowerCase();
+    const { data: inv } = await sb.from('invitaciones').select().eq('email', email).eq('usado', false).maybeSingle();
+    if (inv) {
+      // Empleado invitado por una empresa: se une a ella, sin empresa propia
+      const r1 = await insertarFlexible(sb, 'usuarios_empresa', { empresa_id: inv.empresa_id, user_id: userId, email, nombre: inv.nombre || nombre, cargo: inv.cargo || '', rol: inv.rol || 'cobrador', estado: 'activo', telefono: tel, fecha_ingreso: new Date().toISOString() });
+      if (r1.error) throw r1.error;
+      await sb.from('invitaciones').update({ usado: true }).eq('id', inv.id);
+    } else {
+      const r1 = await insertarFlexible(sb, 'empresa', { user_id: userId, nombre, telefono: tel, moneda: MONEDA[pais] || 'USD', pais });
+      if (r1.error) throw r1.error;
+      // Prueba gratis: los dias los decide el SERVIDOR (correo o telefono repetido = 0 dias)
+      const r2 = await insertarFlexible(sb, 'suscripciones', { user_id: userId, plan: 'trial', suscripcion_activa: true, email, nombre, telefono: tel, pais, codigo_area: selPais.selectedOptions[0].dataset.codigo || '', es_admin: true });
+      if (r2.error) throw r2.error;
+    }
+    await sb.auth.signOut().catch(() => {});
+    mostrarListo();
+  } catch (err) {
+    const m = String((err && err.message) || err).toLowerCase();
+    if (m.includes('already registered') || m.includes('already been registered') || m.includes('email address is already')) regError(regTx('existe'));
+    else if (m.includes('password should be') || m.includes('weak password')) regError(regTx('debil'));
+    else if (m.includes('failed to fetch') || m.includes('network') || m.includes('load')) regError(regTx('red'));
+    else regError(regTx('error'));
+    console.error('Registro FinanPro:', err);
+  } finally {
+    btn.disabled = false; btn.innerHTML = txtBtn;
+  }
+});
 </script>
 </body>
 </html>
