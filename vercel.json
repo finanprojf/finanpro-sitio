@@ -1,0 +1,231 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/finanpro.html",
+      "destination": "/finanpro",
+      "permanent": true
+    },
+    {
+      "source": "/software-para-prestamistas.html",
+      "destination": "/software-para-prestamistas",
+      "permanent": true
+    },
+    {
+      "source": "/control-de-prestamos.html",
+      "destination": "/control-de-prestamos",
+      "permanent": true
+    },
+    {
+      "source": "/software-para-cobradores.html",
+      "destination": "/software-para-cobradores",
+      "permanent": true
+    },
+    {
+      "source": "/aplicacion-para-financieras.html",
+      "destination": "/aplicacion-para-financieras",
+      "permanent": true
+    },
+    {
+      "source": "/gestion-de-cartera.html",
+      "destination": "/gestion-de-cartera",
+      "permanent": true
+    },
+    {
+      "source": "/funciones.html",
+      "destination": "/funciones",
+      "permanent": true
+    },
+    {
+      "source": "/precios.html",
+      "destination": "/precios",
+      "permanent": true
+    },
+    {
+      "source": "/preguntas-frecuentes.html",
+      "destination": "/preguntas-frecuentes",
+      "permanent": true
+    },
+    {
+      "source": "/contacto.html",
+      "destination": "/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/sobre-nosotros.html",
+      "destination": "/sobre-nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/como-elegir-una-app-para-prestamistas.html",
+      "destination": "/blog/como-elegir-una-app-para-prestamistas",
+      "permanent": true
+    },
+    {
+      "source": "/blog/como-controlar-prestamos-y-cobros.html",
+      "destination": "/blog/como-controlar-prestamos-y-cobros",
+      "permanent": true
+    },
+    {
+      "source": "/blog/como-administrar-una-cartera-de-prestamos.html",
+      "destination": "/blog/como-administrar-una-cartera-de-prestamos",
+      "permanent": true
+    },
+    {
+      "source": "/blog/caracteristicas-software-para-prestamistas.html",
+      "destination": "/blog/caracteristicas-software-para-prestamistas",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ventajas-de-una-app-de-prestamos-sin-internet.html",
+      "destination": "/blog/ventajas-de-una-app-de-prestamos-sin-internet",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/preguntas-frecuentes",
+      "permanent": true
+    },
+    {
+      "source": "/precio",
+      "destination": "/precios",
+      "permanent": true
+    },
+    {
+      "source": "/planes",
+      "destination": "/precios",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/blog/:slug",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/finanpro",
+      "destination": "/finanpro.html"
+    },
+    {
+      "source": "/software-para-prestamistas",
+      "destination": "/software-para-prestamistas.html"
+    },
+    {
+      "source": "/control-de-prestamos",
+      "destination": "/control-de-prestamos.html"
+    },
+    {
+      "source": "/software-para-cobradores",
+      "destination": "/software-para-cobradores.html"
+    },
+    {
+      "source": "/aplicacion-para-financieras",
+      "destination": "/aplicacion-para-financieras.html"
+    },
+    {
+      "source": "/gestion-de-cartera",
+      "destination": "/gestion-de-cartera.html"
+    },
+    {
+      "source": "/funciones",
+      "destination": "/funciones.html"
+    },
+    {
+      "source": "/precios",
+      "destination": "/precios.html"
+    },
+    {
+      "source": "/preguntas-frecuentes",
+      "destination": "/preguntas-frecuentes.html"
+    },
+    {
+      "source": "/contacto",
+      "destination": "/contacto.html"
+    },
+    {
+      "source": "/sobre-nosotros",
+      "destination": "/sobre-nosotros.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog/como-elegir-una-app-para-prestamistas",
+      "destination": "/blog/como-elegir-una-app-para-prestamistas.html"
+    },
+    {
+      "source": "/blog/como-controlar-prestamos-y-cobros",
+      "destination": "/blog/como-controlar-prestamos-y-cobros.html"
+    },
+    {
+      "source": "/blog/como-administrar-una-cartera-de-prestamos",
+      "destination": "/blog/como-administrar-una-cartera-de-prestamos.html"
+    },
+    {
+      "source": "/blog/caracteristicas-software-para-prestamistas",
+      "destination": "/blog/caracteristicas-software-para-prestamistas.html"
+    },
+    {
+      "source": "/blog/ventajas-de-una-app-de-prestamos-sin-internet",
+      "destination": "/blog/ventajas-de-una-app-de-prestamos-sin-internet.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.ico",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ]
+}

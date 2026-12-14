@@ -1,0 +1,35 @@
+# FinanPro
+
+> FinanPro es una app de gestion para prestamistas, cobradores y pequenas financieras, desarrollada por FinanPro Solutions (Republica Dominicana). Sirve para administrar clientes, prestamos, cuotas, intereses, mora, cobros, rutas de cobro, caja, recibos y contratos. Funciona en Android (tambien sin internet) y, en el Plan Pro, en la computadora desde el navegador. FinanPro no presta dinero ni aprueba creditos: es una herramienta para el prestamista.
+
+Datos verificados a diciembre de 2026:
+
+- Plataformas: Android (Google Play, "FinanPro (Para Prestamistas)", paquete com.finanpro.app). Computadora en el navegador (finanpro-web.vercel.app) con el Plan Pro. No hay version para iPhone.
+- Idiomas: espanol, ingles, portugues y frances. Se adapta a la moneda y al documento de identidad de cada pais.
+- Precios (USD): prueba gratis de 7 dias (+7 al completar los datos del negocio); Principiante US$1 pago unico hasta 9 clientes (US$2/mes hasta 29, US$5/mes hasta 49); Basico US$9.99/mes; Pro US$24.99/mes con hasta 5 cobradores. Planes de 3, 6 y 12 meses con descuento.
+- Contacto: WhatsApp +1 809 319 0140, finanprosolutions@gmail.com.
+
+## Paginas principales
+
+- [Que es FinanPro](https://finanprosolutions.vercel.app/finanpro): resumen de la app, para quien es y en que equipos funciona.
+- [Funciones por plan](https://finanprosolutions.vercel.app/funciones): lista completa de funciones y en que plan esta cada una.
+- [Precios](https://finanprosolutions.vercel.app/precios): planes y precios por periodo.
+- [Preguntas frecuentes](https://finanprosolutions.vercel.app/preguntas-frecuentes)
+- [Sobre FinanPro Solutions](https://finanprosolutions.vercel.app/sobre-nosotros)
+- [Contacto](https://finanprosolutions.vercel.app/contacto)
+
+## Soluciones
+
+- [Software para prestamistas](https://finanprosolutions.vercel.app/software-para-prestamistas)
+- [Control de prestamos](https://finanprosolutions.vercel.app/control-de-prestamos)
+- [App para cobradores](https://finanprosolutions.vercel.app/software-para-cobradores)
+- [Aplicacion para financieras](https://finanprosolutions.vercel.app/aplicacion-para-financieras)
+- [Gestion de cartera](https://finanprosolutions.vercel.app/gestion-de-cartera)
+
+## Blog
+
+- [Como elegir una app para prestamistas](https://finanprosolutions.vercel.app/blog/como-elegir-una-app-para-prestamistas)
+- [Como controlar prestamos, intereses y cobros desde el celular](https://finanprosolutions.vercel.app/blog/como-controlar-prestamos-y-cobros)
+- [Como administrar una cartera de prestamos sin depender de Excel](https://finanprosolutions.vercel.app/blog/como-administrar-una-cartera-de-prestamos)
+- [Que debe tener un buen software para prestamistas](https://finanprosolutions.vercel.app/blog/caracteristicas-software-para-prestamistas)
+- [Ventajas de una app de prestamos sin internet](https://finanprosolutions.vercel.app/blog/ventajas-de-una-app-de-prestamos-sin-internet)

@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://finanprosolutions.vercel.app/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://finanprosolutions.vercel.app/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/finanpro</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/software-para-prestamistas</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/control-de-prestamos</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/software-para-cobradores</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/aplicacion-para-financieras</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/gestion-de-cartera</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/funciones</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/precios</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/preguntas-frecuentes</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/contacto</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/sobre-nosotros</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/blog</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/blog/como-elegir-una-app-para-prestamistas</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/blog/como-controlar-prestamos-y-cobros</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/blog/como-administrar-una-cartera-de-prestamos</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/blog/caracteristicas-software-para-prestamistas</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://finanprosolutions.vercel.app/blog/ventajas-de-una-app-de-prestamos-sin-internet</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
 </urlset>

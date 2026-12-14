@@ -1,0 +1,12 @@
+{
+  "name": "FinanPro Solutions",
+  "short_name": "FinanPro",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "theme_color": "#0D1B3E",
+  "background_color": "#F6F8FC",
+  "display": "browser",
+  "start_url": "/"
+}

@@ -1,3 +1,5 @@
+# FinanPro Solutions - https://finanprosolutions.vercel.app
+# Todo el sitio es publico. No se bloquean CSS, JavaScript ni imagenes.
 User-agent: *
 Allow: /
 
